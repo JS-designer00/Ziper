@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ziper — 짚어</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141516;color:#fafafa;font:18px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.025em}
+main{width:min(90%,1400px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#b8bec8;gap:12px;flex-wrap:wrap}
+strong{font:700 32px Arial;letter-spacing:-.06em;color:#fff}section{padding:10vh 0}h1{font-size:clamp(32px,3.125vw,60px);line-height:1.25;letter-spacing:-.05em;font-weight:600;margin:0 0 36px}em{color:#70aaff;font-style:normal}p{max-width:510px;color:#c6cad1}button{font:inherit;font-size:16px;background:none;color:white;border:1px solid #666;border-radius:40px;padding:12px 24px;cursor:pointer}button:hover{border-color:white}small{color:#91baff;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Ziper</strong><span>제품 소개 · 배포 확인용</span></header>
+<section><h1>AI가 <em>짚어주고,</em><br>사람이 결정합니다.</h1>
+<p>고객의 요청에서 계약과 달라지는 일을 확인하고, 이번에 맡을 범위와 비용을 정합니다.</p></section>
+<footer><button type="button" id="check">버튼 동작 확인 ↗</button><small role="status" id="result"></small></footer>
+</main>
+<script>
+document.querySelector('#check').addEventListener('click',()=>{
+ document.querySelector('#result').textContent='JavaScript 정상 작동 · 화면 너비 '+window.innerWidth+'px';
+});
+</script>
+</body></html>
