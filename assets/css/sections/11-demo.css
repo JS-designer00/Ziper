@@ -1,0 +1,37 @@
+/* 11 · #demo · 요청 분석 (Figma 95:431 · S01 업무 현황 → S02 메일과 R-1~3) */
+.s11__status { display: flex; align-items: center; gap: calc(24 * var(--u)); }
+.s11__statuscard { width: calc(1080 * var(--u)); display: flex; align-items: center; gap: calc(16 * var(--u)); padding: calc(20 * var(--u)) calc(32 * var(--u)); }
+.s11__statuscard .tile { flex: 1; }
+.s11__note { width: calc(296 * var(--u)); color: var(--c-light-sub); }
+.s11__cards { margin-top: calc(24 * var(--u)); display: grid; grid-template-columns: calc(680 * var(--u)) calc(680 * var(--u)); gap: calc(40 * var(--u)); align-items: start; }
+.s11__lines { display: flex; flex-direction: column; gap: calc(8 * var(--u)); padding-top: calc(24 * var(--u)); }
+.mline { display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(36 * var(--u)); color: var(--c-light-text); }
+.mline__gut { width: calc(44 * var(--u)); flex: none; display: flex; }
+
+/* 원문 강조 (R-2 · R-3): 상자 #DEEBFE, 글자 #1957C2 */
+.hl {
+  padding: 0 calc(4 * var(--u));
+  margin: 0 calc(-4 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: linear-gradient(var(--p-badge-blue), var(--p-badge-blue)) no-repeat 0 0 / 100% 100%;
+  color: var(--p-blue-text);
+  font-weight: var(--fw-strong);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.motion .hl { transition: background-size 640ms var(--ease-out) 720ms; }
+.motion [data-step]:not(.is-reached) .hl { background-size: 0 100%; transition-delay: 0s; }
+
+/* 짝 표시: 메일 줄과 요청 행을 함께 가리킨다(마우스) */
+.prow, .mline { transition: box-shadow var(--t-fast); }
+.prow.is-paired { box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-blue); }
+.mline.is-paired .mline__text { text-decoration: underline; text-decoration-color: var(--p-blue); text-underline-offset: calc(6 * var(--u)); text-decoration-thickness: calc(2 * var(--u)); }
+
+/* 원문 강조가 칠해진 뒤 같은 항목의 요청 행을 한 번 가리킨다(R-2 → R-3) */
+.motion .s11.is-reached .prow[data-pair="r2"] { animation: pair-flash 1.2s var(--ease-out) 1.2s 1 both; }
+.motion .s11.is-reached .prow[data-pair="r3"] { animation: pair-flash 1.2s var(--ease-out) 1.8s 1 both; }
+.motion .s11 .mline[data-pair="r3"] .hl { transition-delay: 1320ms; }
+@keyframes pair-flash {
+  0%, 100% { box-shadow: inset 0 0 0 0 var(--p-blue); }
+  30%, 70% { box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-blue); }
+}

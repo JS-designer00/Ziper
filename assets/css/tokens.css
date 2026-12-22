@@ -1,0 +1,138 @@
+/*
+  Ziper 발표 · 디자인 값
+  - 1920 화면 기준 px 숫자를 그대로 적는다. calc(값 * var(--u))로 비례 축소된다.
+  - html 글자 크기 0.833333333vw → 1920에서 16px, 1rem = 16 설계 단위, 1 설계 px = var(--u).
+  - 색과 크기는 디자인 담당 Figma(03 대표 레이아웃 · 02~20, 히어로)와 SVG 인수인계 v1 tokens.css에서 읽었다.
+    배경색 다섯 가지(#222426 · #1A1A1A · #FBFBFB · #FFFFFF · #F2F4F6)는 인수인계 tokens와 같다.
+*/
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/Pretendard-Regular.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/Pretendard-Medium.subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/Pretendard-SemiBold.subset.woff2") format("woff2");
+}
+
+:root {
+  --u: calc(1rem / 16);
+
+  /* 글꼴 */
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500; /* 말풍선 (SVG 인수인계 v1: 640·36/44, 400·640 24/32) */
+  --fw-strong: 600;
+
+  /* 글자 크기 / 행간 (1920 px) */
+  --fs-opening: calc(60 * var(--u));  --lh-opening: calc(70 * var(--u));
+  --fs-section: calc(50 * var(--u));  --lh-section: calc(62 * var(--u));
+  --fs-feature: calc(24 * var(--u));  --lh-feature: calc(34 * var(--u));
+  --fs-body: calc(18 * var(--u));     --lh-body: calc(30 * var(--u));
+  --fs-caption: calc(14 * var(--u));  --lh-caption: calc(20 * var(--u));
+  /* 제품 사본 */
+  --fs-p-key: calc(18 * var(--u));    --lh-p-key: calc(28 * var(--u));
+  --fs-p: calc(16 * var(--u));        --lh-p: calc(24 * var(--u));
+  --fs-p-badge: calc(16 * var(--u));  --lh-p-badge: calc(22 * var(--u));
+  --fs-p-small: calc(14 * var(--u));  --lh-p-small: calc(20 * var(--u));
+
+  /* 배치 (1920 px) */
+  --page-side: calc(260 * var(--u));
+  --content: calc(1400 * var(--u));
+  --topbar-h: calc(64 * var(--u));
+  --section-y: calc(180 * var(--u));
+  --gap-cap-title: calc(8 * var(--u));
+  --gap-title-body: calc(24 * var(--u));
+  --gap-text-media: calc(160 * var(--u));
+  --text-col: calc(640 * var(--u));
+  --title-col: calc(1400 * var(--u));
+
+  /* 색 · 발표 */
+  --c-hero-bg: #222426;      /* 01·02·09·20 */
+  --c-hero-text: #F5F5F5;
+  --c-hero-sub: #9E9E9E;
+  --c-hero-line: #3A3D40;    /* 02 지원 기록 행 구분선 */
+  --c-em: #66B2FF;           /* 20 제안 문장 강조 */
+  --c-accent: #3399FF;
+  --c-light-bg: #FBFBFB;
+  --c-white-bg: #FFFFFF;     /* 04·08·18 */
+  --c-gray-bg: #F2F4F6;      /* 17 */
+  --c-light-text: #333333;
+  --c-light-sub: #5B5B5B;
+  --c-light-line: #E3E3E3;
+  --c-dark-bg: #1A1A1A;      /* 06·14·19 */
+  --c-dark-text: #F5F5F5;
+  --c-dark-body: #C9C9C9;
+  --c-dark-sub: #9E9E9E;
+  --c-dark-line: #2E2E2E;
+  --c-step-line: #C8CCD2;
+
+  /* 색 · 제품 사본 */
+  --p-surface: #FFFFFF;
+  --p-soft: #F9FAFB;
+  --p-chat: #F2F4F6;
+  --p-text: #191F28;
+  --p-text-2: #4E5968;
+  --p-text-3: #6B7684;
+  --p-text-4: #8B95A1;
+  --p-line: #E5E8EB;
+  --p-focus: #F2F7FF;
+  --p-focus-2: #E8F3FF;
+  --p-green-soft: #F3FAF6;
+  --p-blue: #3182F6;
+  --p-blue-text: #1957C2;
+  --p-link: #1B64DA;
+  --p-chip-gray: #EEF0F3;
+  --p-chip-strong: #4D4D4D; /* 12·13 집중형 카드 식별자 · 묶음 제목 (Figma focus-card/tag-strong) */
+  --p-text-project: #667085; /* 12·13 집중형 카드 프로젝트명 (P3 보정) */
+  --p-badge-neutral: #E6E8EB;
+  --p-badge-orange: #FFEDCE;
+  --p-badge-green: #D7F0E6;
+  --p-badge-blue: #DEEBFE;
+  --p-plus: #1F8A5B;
+  --p-radius-card: calc(16 * var(--u));
+  --p-radius-box: calc(12 * var(--u));
+  --p-radius-badge: calc(8 * var(--u));
+  --p-radius-chip: calc(6 * var(--u));
+  --p-radius-btn: calc(14 * var(--u));
+  --p-shadow: 0 calc(16 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.08);
+  --p-shadow-dark: 0 calc(16 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.24);
+  --p-line-w: calc(2 * var(--u));
+
+  /* 히어로 */
+  --c-connector-dark: #5B5B5B;
+  --c-graph-rest: #8A8A8A; /* 19 누적 막대 · 그 외 구간 (Figma text/secondary 어두운 모드) */
+  --tooth-l: #BCBDBD;
+  --tooth-r: #7493B2;
+  --bubble-l: #FFFFFF;
+  --bubble-l-text: #232426;
+  --bubble-r: #7493B2;
+  --bubble-r-text: #FFFFFF;
+  /* 브랜드 기본값 = 심볼 A3 · 워드마크 C (assets/content/brand.js가 덮어쓴다). 심볼 틀 px, 기준점 · 손끝 비율, 워드마크 틀 px */
+  --symbol-w: 144;
+  --symbol-h: 192;
+  --symbol-cx: 0.5;
+  --symbol-cy: 0.5;
+  --symbol-tipx: 0.5;
+  --symbol-tipy: 1;
+  --wordmark-w: 124.74;
+  --wordmark-h: 52.66;
+
+  /* 움직임 */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 200ms;
+  --t-base: 360ms;
+  --t-slow: 560ms;
+}

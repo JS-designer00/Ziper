@@ -1,0 +1,25 @@
+/* 04 · #hypothesis · 초기 가설 (Figma 111:608) */
+.s04 { display: flex; flex-direction: column; gap: calc(96 * var(--u)); }
+.fork { display: flex; align-items: center; gap: calc(80 * var(--u)); }
+.s04 .reuse__label { color: var(--p-text-3); }
+.s04 .reuse__value { color: var(--p-text-4); }
+.fork__qs { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.moments { display: flex; flex-direction: column; gap: calc(20 * var(--u)); }
+.moments__label { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--p-text-3); }
+.moments__list { display: grid; grid-template-columns: repeat(3, 1fr); }
+.moment { display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding-top: calc(16 * var(--u)); border-top: calc(2 * var(--u)) solid var(--c-light-text); }
+.moment__no { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--p-text-3); }
+.moment__text { font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+
+/* 05 · #research · 외부 조사 (Figma 111:637). 수치 하나만 120/120 */
+.stat { display: flex; align-items: flex-end; gap: calc(80 * var(--u)); }
+.stat__value { font-size: calc(120 * var(--u)); line-height: calc(120 * var(--u)); font-weight: var(--fw-strong); color: var(--p-text); letter-spacing: 0; }
+.stat__meta { display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding-bottom: calc(16 * var(--u)); }
+.stat__label { font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+.stat__src { display: flex; align-items: center; flex-wrap: wrap; gap: calc(12 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--p-text-3); }
+.stat__src .link { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+
+/* 06 · #insight · 설계 질문 (Figma 114:534) */
+.why { display: flex; align-items: center; gap: calc(64 * var(--u)); }
+.why .reuse__label { color: var(--c-dark-sub); }
+.why .reuse__value { color: var(--c-dark-text); }

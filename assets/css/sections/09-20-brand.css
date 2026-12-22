@@ -1,0 +1,96 @@
+/* 09 · #brand · 브랜딩 최종 (Figma 155:788 · brand09_layout.json). 배경 #171717
+   머리 → Brand Concept → Visual Motif 4 → Brand Identity 3 → A3 손끝이 메일 한 줄의 ‘VIP 회원’을 짚는다.
+   모티프는 한 번 차례로 나타나고, 아이덴티티는 그래픽이 먼저 놓인 뒤 키워드가 이어진다. 반복 연출 없음 */
+.s09sec, .closing { --c-hero-bg: #171717; }
+.b09 { display: flex; flex-direction: column; gap: calc(160 * var(--u)); }
+.b09__block { display: flex; flex-direction: column; gap: calc(32 * var(--u)); }
+.b09__concept { gap: calc(16 * var(--u)); }
+.b09__label { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--c-hero-sub); }
+.b09__concept-text { font-size: calc(60 * var(--u)); line-height: calc(70 * var(--u)); font-weight: var(--fw-strong); color: #FFFFFF; }
+.motifs, .idents { display: flex; gap: calc(40 * var(--u)); }
+.motif { width: calc(320 * var(--u)); display: flex; flex-direction: column; }
+.motif__art { width: calc(320 * var(--u)); height: calc(400 * var(--u)); display: block; border-radius: calc(16 * var(--u)); }
+.motif__no { margin-top: calc(24 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--c-hero-sub); }
+.motif__name { margin-top: calc(8 * var(--u)); font-size: var(--fs-feature); line-height: var(--lh-feature); color: var(--c-hero-text); }
+.motion .motif.rv { transition-duration: 640ms; transition-delay: calc(var(--i, 0) * 180ms); }
+.motion [data-step]:not(.is-reached) .motif.rv { transform: translateY(calc(24 * var(--u))); }
+.ident { width: calc(440 * var(--u)); }
+.ident__fig { margin: 0; }
+.ident__art { display: block; width: calc(440 * var(--u)); height: calc(320 * var(--u)); border-radius: calc(16 * var(--u)); overflow: hidden; }
+.ident__art img { display: block; width: 100%; height: 100%; }
+.ident__key { margin-top: calc(32 * var(--u)); font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--fw-strong); color: #FFFFFF; }
+.ident__motif { margin-top: calc(16 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-hero-sub); }
+.ident__text { margin-top: calc(8 * var(--u)); font-size: var(--fs-body); line-height: var(--lh-body); color: #C9C9C9; }
+/* 그래픽 → 키워드: 연결하다는 옆에서 맞물리듯, 짚어주다는 위에서 내려오듯, 열다는 아래에서 올라오듯 놓인다 */
+.ident--1 { --from: translateX(calc(-24 * var(--u))); }
+.ident--2 { --from: translateY(calc(-24 * var(--u))); }
+.ident--3 { --from: translateY(calc(24 * var(--u))); }
+.motion .ident__art img { transition: opacity 560ms var(--ease-out), transform 720ms var(--ease-out); }
+.motion .ident:not(.is-reached) .ident__art img { opacity: 0; transform: var(--from); }
+.motion .ident figcaption > * { transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+.motion .ident .ident__key { transition-delay: 320ms; }
+.motion .ident .ident__motif { transition-delay: 440ms; }
+.motion .ident .ident__text { transition-delay: 520ms; }
+.motion .ident:not(.is-reached) figcaption > * { opacity: 0; transform: translateY(calc(12 * var(--u))); transition-delay: 0s; }
+
+/* 마지막 장면: A3 손끝(배율 0.875, 손끝 572 · 240)이 메일 한 줄의 ‘VIP 회원’을 짚는다 */
+.s09 { position: relative; width: calc(1400 * var(--u)); height: calc(400 * var(--u)); }
+.s09__word { position: absolute; left: calc(2.79 * var(--u)); top: calc(280.49 * var(--u)); width: calc(var(--wordmark-w) * var(--u)); height: calc(var(--wordmark-h) * var(--u)); }
+.s09__mail {
+  position: absolute;
+  left: calc(500 * var(--u));
+  top: calc(256 * var(--u));
+  width: calc(900 * var(--u));
+  height: calc(96 * var(--u));
+  display: flex;
+  align-items: center;
+  padding: 0 calc(40 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  color: var(--p-text);
+  font-size: var(--fs-p-key);
+  line-height: var(--lh-p-key);
+}
+.s09__mail .hl { border-radius: calc(8 * var(--u)); padding: calc(4 * var(--u)) calc(6 * var(--u)); margin: calc(-4 * var(--u)) calc(-6 * var(--u)); }
+.s09__tip {
+  position: absolute;
+  /* 심볼 틀의 87.5%. 손끝(--symbol-tipx · tipy)이 강조 글자 가운데 위 y 240에 온다 */
+  left: var(--tip-x, calc(572 * var(--u)));
+  top: calc((240 - 0.875 * var(--symbol-h) * var(--symbol-tipy)) * var(--u));
+  width: calc(0.875 * var(--symbol-w) * var(--u));
+  height: calc(0.875 * var(--symbol-h) * var(--u));
+  transform: translateX(calc(var(--symbol-tipx) * -100%));
+}
+/* 손끝이 내려와 짚은 뒤 강조 상자가 칠해진다 */
+.motion .s09__tip { transition: transform 720ms var(--ease-out), opacity 360ms; }
+.motion .s09:not(.is-reached) .s09__tip { transform: translate(calc(var(--symbol-tipx) * -100%), calc(-64 * var(--u))); opacity: 0; }
+.motion .s09 .hl { transition: background-size 560ms var(--ease-out) 560ms; }
+.motion .s09:not(.is-reached) .hl { background-size: 0 100%; transition-delay: 0s; }
+
+/* 20 · #closing · 02 질문 회수 → PM 제안 → A1′ · Ziper · 브랜드 문장 (Figma 112:545). 제목은 숨김 */
+.closing { padding: 0; }
+.closing__frame { padding-block: var(--section-y); }
+.closing__inner { display: flex; flex-direction: column; }
+.closing__state { margin-top: calc(120 * var(--u)); display: flex; gap: calc(120 * var(--u)); align-items: flex-start; }
+.closing__p { width: calc(640 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.closing__line { font-size: var(--fs-feature); line-height: var(--lh-feature); color: var(--c-hero-text); }
+.closing__line .em { color: var(--c-em); font-weight: var(--fw-strong); }
+.closing__final { margin-top: calc(240 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(24 * var(--u)); }
+.closing__lockup { display: flex; flex-direction: column; align-items: center; gap: calc(32 * var(--u)); } /* A3 + 워드마크 C 세로형 조합, 간격 32 (Figma 158:797) */
+.closing__symbol { width: calc(var(--symbol-w) * var(--u)); height: calc(var(--symbol-h) * var(--u)); }
+.closing__word { width: calc(var(--wordmark-w) * var(--u)); height: calc(var(--wordmark-h) * var(--u)); }
+.closing__body { margin-top: calc(8 * var(--u)); font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); color: var(--c-hero-text); }
+
+/* 움직임: 같은 자리에서 세 장면(질문 → 제안 → 브랜드). 스크롤 위치로만 바뀌고 가로채지 않는다 */
+.motion .closing { height: 260vh; }
+.motion .closing__frame { position: sticky; top: 0; height: 100vh; padding-block: 0; display: flex; align-items: center; }
+.motion .closing__inner { display: grid; width: var(--content); }
+.motion .closing .cap { position: absolute; top: calc(var(--topbar-h) + calc(40 * var(--u))); }
+.motion .closing__state,
+.motion .closing__final { grid-area: 1 / 1; margin: 0; align-self: center; transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out); }
+.motion .closing__p { transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+.motion .closing .em { transition: color 480ms var(--ease-out) 240ms; }
+.motion .closing:not(.is-p2):not(.is-p3) .closing__p { opacity: 0; transform: translateY(calc(24 * var(--u))); }
+.motion .closing:not(.is-p2):not(.is-p3) .em { color: inherit; }
+.motion .closing.is-p3 .closing__state { opacity: 0; transform: translateY(calc(-24 * var(--u))); }
+.motion .closing:not(.is-p3) .closing__final { opacity: 0; transform: translateY(calc(24 * var(--u))); }

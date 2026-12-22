@@ -1,0 +1,86 @@
+/* 02 · #opening · 숫자 장면 (Figma 111:528) */
+.s02sec .sec__title { font-size: var(--fs-opening); line-height: var(--lh-opening); }
+.s02sec .cap { color: var(--c-hero-sub); }
+.s02 { display: flex; flex-direction: column; gap: calc(96 * var(--u)); }
+.s02__row { display: flex; gap: calc(120 * var(--u)); align-items: flex-start; }
+.rec { width: calc(640 * var(--u)); flex: none; }
+.rec__head, .rec__row, .rec__total { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.rec__head { padding-bottom: calc(12 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-hero-sub); }
+.rec__title { flex: 1; font-weight: var(--fw-strong); }
+.rec__col { width: calc(64 * var(--u)); text-align: right; }
+.rec__row { padding: calc(8 * var(--u)) 0; border-top: calc(2 * var(--u)) solid var(--c-hero-line); font-size: var(--fs-p); line-height: var(--lh-p); color: var(--c-dark-body); }
+.rec__work { flex: 1; }
+.rec__hours { width: calc(72 * var(--u)); text-align: right; }
+.rec__charge { width: calc(64 * var(--u)); text-align: right; color: var(--c-hero-sub); }
+.rec__total { padding-top: calc(14 * var(--u)); border-top: calc(2 * var(--u)) solid var(--c-hero-text); font-size: var(--fs-p-key); line-height: var(--lh-p-key); font-weight: var(--fw-strong); color: var(--c-hero-text); }
+.rec__total .rec__charge { color: var(--c-hero-text); }
+.rec__note { margin-top: calc(16 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-hero-sub); } /* 예시 주석 (P3, 한 번만) */
+.definition { display: flex; align-items: center; gap: calc(32 * var(--u)); }
+.definition__symbol { width: calc(0.29167 * var(--symbol-w) * var(--u)); height: calc(0.29167 * var(--symbol-h) * var(--u)); flex: none; } /* A3 42×56 (Figma 111:528) */
+.definition__text { max-width: calc(880 * var(--u)); font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+
+/*
+  03 · 16 공용 · 검수 일정 두 줄 (Figma 111:587)
+  - 왼쪽 이름 칸, 오른쪽 시간 축. 막대 위치는 --from · --to(시간 축의 %)로 적는다.
+  - 03은 겹침(점선 막대와 겹치는 기간 띠), 16은 같은 두 줄이 이번 출시 · 다음 검수로 나뉜다.
+*/
+.lanes { --label: calc(400 * var(--u)); --row-h: calc(56 * var(--u)); --row-gap: calc(56 * var(--u)); position: relative; display: grid; row-gap: var(--row-gap); padding-top: calc(64 * var(--u)); padding-bottom: calc(68 * var(--u)); }
+.lane { display: grid; grid-template-columns: var(--label) 1fr; align-items: start; min-height: var(--row-h); position: relative; z-index: 1; }
+.lane__label { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
+.lane__name { font-size: var(--fs-p-key); line-height: var(--lh-p-key); font-weight: var(--fw-strong); color: var(--c-light-text); }
+.lane__sub { font-size: var(--fs-p); line-height: var(--lh-p); color: var(--p-text-3); }
+.lane__track { position: relative; height: var(--row-h); }
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1%);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(20 * var(--u));
+  border-radius: calc(12 * var(--u));
+  font-size: var(--fs-p);
+  line-height: var(--lh-p);
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bar--fixed { background: var(--c-light-text); color: #fff; }
+.bar--ask { background: var(--p-focus-2); color: var(--p-blue-text); border: calc(2 * var(--u)) dashed var(--p-blue); }
+.bar--agree { background: var(--p-focus-2); color: var(--p-blue-text); box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--p-blue); }
+.lanes__overlap {
+  position: absolute;
+  top: calc(24 * var(--u));
+  bottom: calc(40 * var(--u));
+  left: calc(var(--label) + (100% - var(--label)) * var(--from) / 100);
+  width: calc((100% - var(--label)) * (var(--to) - var(--from)) / 100);
+  border-radius: calc(12 * var(--u));
+  background: var(--p-badge-orange);
+}
+.lanes__overlap-label {
+  position: absolute;
+  left: 0;
+  top: calc(-24 * var(--u));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--fw-strong);
+  color: var(--p-text);
+  white-space: nowrap;
+}
+.lanes__axis {
+  position: absolute;
+  left: var(--label);
+  right: 0;
+  bottom: calc(22 * var(--u));
+  height: calc(2 * var(--u));
+  background: var(--c-step-line);
+}
+.lanes__axis span {
+  position: absolute;
+  right: 0;
+  top: calc(8 * var(--u));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--p-text-3);
+}

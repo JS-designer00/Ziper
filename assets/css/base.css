@@ -1,0 +1,254 @@
+/* Ziper 발표 · 공통 구조 */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 0.833333333vw; /* 1920 → 16px */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-light-bg);
+  color: var(--c-light-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-weight: var(--fw-strong); }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+mark { background: none; color: inherit; }
+em { font-style: normal; }
+[hidden] { display: none !important; }
+
+.wrap {
+  width: var(--content);
+  margin-inline: auto;
+}
+
+.vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 건너뛰기 */
+.skip {
+  position: fixed;
+  left: var(--page-side);
+  top: calc(12 * var(--u));
+  z-index: 100;
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  background: #fff;
+  color: #000;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  border-radius: calc(8 * var(--u));
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+:focus-visible {
+  outline: calc(2 * var(--u)) solid var(--c-accent);
+  outline-offset: calc(4 * var(--u));
+}
+
+/* 테마: --sub 캡션, --body 본문, --line 구분선 */
+[data-theme="hero"] { background: var(--c-hero-bg); color: var(--c-hero-text); --sub: var(--c-hero-sub); --body: var(--c-dark-body); --line: var(--c-hero-line); }
+[data-theme="dark"] { background: var(--c-dark-bg); color: var(--c-dark-text); --sub: var(--c-dark-sub); --body: var(--c-dark-body); --line: var(--c-dark-line); }
+[data-theme="light"] { background: var(--c-light-bg); color: var(--c-light-text); --sub: var(--c-light-sub); --body: var(--c-light-text); --line: var(--c-light-line); }
+[data-theme="white"] { background: var(--c-white-bg); color: var(--c-light-text); --sub: var(--c-light-sub); --body: var(--c-light-text); --line: var(--c-light-line); }
+[data-theme="gray"] { background: var(--c-gray-bg); color: var(--c-light-text); --sub: var(--c-light-sub); --body: var(--c-light-text); --line: var(--c-light-line); }
+
+/* 상단 목차 */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--topbar-h);
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transition: transform var(--t-base) var(--ease-out);
+}
+.topbar.is-away { transform: translateY(-100%); }
+.topbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(24 * var(--u));
+}
+.topbar a { pointer-events: auto; color: inherit; text-decoration: none; }
+.topbar__brand { font-size: calc(20 * var(--u)); line-height: calc(28 * var(--u)); font-weight: var(--fw-strong); }
+.topbar__nav ul { display: flex; gap: calc(24 * var(--u)); }
+.topbar__nav a {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  opacity: 0.62;
+  transition: opacity var(--t-fast);
+}
+.topbar__nav a:hover,
+.topbar__nav a[aria-current="true"] { opacity: 1; }
+.topbar__nav a[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: calc(6 * var(--u));
+  text-decoration-thickness: calc(2 * var(--u));
+}
+
+/* 11~16 제품 시연 진행 표시: 왼쪽 여백 세로형 (12/22 08:38 지시)
+   - html.in-demo(11 위쪽이 화면 가운데를 지나고 16 아래쪽이 아직 가운데 아래)일 때만 보인다. core.js initDemoNav
+   - 현재 단계만 진하게, 14처럼 어두운 면에서는 .dnav--dark. 이 구간에서는 상단 목차를 숨겨 겹쳐 보이지 않게 한다 */
+.dnav {
+  --dn-text: #6B7684;
+  --dn-current: #191F28;
+  --dn-line: #C8CCD2;
+  --dn-dot: #C8CCD2;
+  position: fixed;
+  z-index: 40;
+  left: calc(64 * var(--u));
+  top: 50%;
+  transform: translate(calc(-12 * var(--u)), -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+}
+html:not(.js) .dnav { display: none; }
+.in-demo .dnav, .dnav:focus-within { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.dnav--dark { --dn-text: #9E9E9E; --dn-current: #FFFFFF; --dn-line: #3A3D40; --dn-dot: #5B5B5B; }
+.dnav__list { position: relative; display: flex; flex-direction: column; gap: calc(24 * var(--u)); }
+.dnav__list::before {
+  content: "";
+  position: absolute;
+  left: calc(4 * var(--u));
+  top: calc(12 * var(--u));
+  bottom: calc(12 * var(--u));
+  width: calc(2 * var(--u));
+  background: var(--dn-line);
+  transition: background-color var(--t-fast);
+}
+.dnav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: calc(24 * var(--u));
+  color: var(--dn-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--t-fast);
+}
+.dnav__dot {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  margin-right: calc(6 * var(--u));
+  flex: none;
+  border-radius: 50%;
+  background: var(--dn-dot);
+  transition: background-color var(--t-fast), box-shadow var(--t-fast);
+}
+.dnav__no { min-width: calc(10 * var(--u)); font-variant-numeric: tabular-nums; }
+.dnav__item:hover { color: var(--dn-current); }
+.dnav__item[aria-current] { color: var(--dn-current); font-weight: var(--fw-strong); }
+.dnav__item[aria-current] .dnav__dot { background: var(--p-blue); box-shadow: 0 0 0 calc(4 * var(--u)) rgba(49, 130, 246, 0.24); }
+.dnav__item:focus-visible { outline: calc(2 * var(--u)) solid var(--p-blue); outline-offset: calc(4 * var(--u)); border-radius: calc(4 * var(--u)); }
+.in-demo .topbar:not(:focus-within) { transform: translateY(-100%); }
+
+/* 웹 섹션 공통: 캡션 8 제목 24 본문 160 내용 (Figma 11~19) */
+.sec {
+  position: relative;
+  padding-block: var(--section-y);
+}
+.sec__head { max-width: var(--title-col); }
+.sec__title {
+  margin-top: var(--gap-cap-title);
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: var(--fw-strong);
+  text-wrap: balance;
+}
+.sec__body {
+  margin-top: var(--gap-title-body);
+  max-width: var(--text-col);
+  color: var(--body);
+}
+.sec__head + * { margin-top: var(--gap-text-media); }
+.sec__extras { display: grid; gap: calc(16 * var(--u)); max-width: calc(1000 * var(--u)); }
+.sec__extras:empty { display: none; }
+.sec__extra { font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+.sec__head + .sec__extras--cite { margin-top: calc(40 * var(--u)); }
+.sec__note { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--sub); }
+
+/* 캡션: 섹션 번호와 분류명 (번호는 실제 발표에서 숨김). 둘 사이는 가운데 점 없이 간격으로만 나눈다 */
+.cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--u));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--sub);
+}
+.cap > span:empty,
+.cap > span[hidden] { display: none; }
+.hide-numbers .cap__no { display: none; }
+
+/* 출처 링크 (05·07) */
+.src-links { margin-top: calc(24 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)) calc(24 * var(--u)); }
+.src-link {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--sub);
+  text-decoration: underline;
+  text-underline-offset: calc(4 * var(--u));
+}
+.sec__extras + .src-links, .cmp + .src-links { margin-top: calc(16 * var(--u)); }
+
+/* 끝 */
+.footer {
+  padding-block: calc(80 * var(--u));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.footer .wrap { display: flex; justify-content: space-between; }
+.footer a { color: inherit; }
+
+/*
+  구간별 변화: 기본 상태가 결말이다(자바스크립트가 없거나 움직임 줄이기면 모두 보인다).
+  html.motion일 때만 [data-step]이 기준선을 지나기 전 상태를 보여 준다. 모든 섹션에 같은 진입 효과를 주지 않고,
+  11~16 · 19 · 20에서 내용이 바뀌는 지점에만 쓴다(.rv는 12·13의 근거와 결정, 나머지는 섹션 CSS).
+  스크롤 위치로만 정해지며, 위로 올리면 되돌아간다. 기다리거나 멈추는 구간은 없다.
+*/
+.motion .rv {
+  transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out), background-size 640ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.motion [data-step]:not(.is-reached) .rv {
+  opacity: 0;
+  transform: translateY(calc(12 * var(--u)));
+  transition-delay: 0s;
+}
+.motion [data-step]:not(.is-reached) .rv--pop { transform: scale(0.85); }
+.motion [data-step]:not(.is-reached) .rv--fade { transform: none; }
+.motion [data-step]:not(.is-reached) .rv--grow { transform: scaleY(0); }
+.motion [data-step]:not(.is-reached) .rv--draw { transform: scaleX(0); }
+.rv--grow { transform-origin: top center; }
+.rv--draw { transform-origin: left center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

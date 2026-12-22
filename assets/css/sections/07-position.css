@@ -1,0 +1,27 @@
+/* 07 · #position · 경쟁 서비스 분석 (Figma 114:548). 점수·우열·미지원 표시 없음 */
+.s07 { display: flex; flex-direction: column; gap: calc(64 * var(--u)); }
+.cmp__head, .cmp__row { display: grid; grid-template-columns: calc(400 * var(--u)) 1fr; align-items: start; }
+.cmp__head { padding-bottom: calc(16 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--p-text-3); }
+.cmp__row { padding-block: calc(28 * var(--u)); border-top: calc(2 * var(--u)) solid var(--p-line); }
+.cmp__row--ours { border-top-color: var(--c-light-text); }
+.cmp__tool { display: flex; flex-direction: column; gap: calc(6 * var(--u)); font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+.source { display: flex; flex-direction: column; gap: calc(4 * var(--u)); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--p-text-3); }
+.source .src-link { color: var(--p-text-3); }
+
+/* 08 · #business · 팀 구독 가설 (Figma 114:577). 시간은 측정 전 */
+.stages2 { display: flex; align-items: center; gap: calc(32 * var(--u)); }
+.stage { width: calc(620 * var(--u)); display: flex; flex-direction: column; gap: calc(10 * var(--u)); padding-top: calc(24 * var(--u)); border-top: calc(2 * var(--u)) solid var(--c-light-text); }
+.stage__kicker { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: var(--fw-strong); color: var(--p-text-3); }
+.stage__value { font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); }
+.stage__time {
+  display: flex;
+  align-items: center;
+  height: calc(40 * var(--u));
+  padding-left: calc(16 * var(--u));
+  border: calc(2 * var(--u)) dashed var(--c-step-line);
+  border-radius: calc(8 * var(--u));
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--p-text-3);
+}
+.stages2__arrow { font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--fw-strong); color: var(--p-text-4); }

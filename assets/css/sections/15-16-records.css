@@ -1,0 +1,107 @@
+/* 15 · #revision · 견적 재검토 (Figma 102:504 · S08 저장과 분석 반영 → S09 산정 v3 · PM 추가 한 줄) */
+.s15 { display: flex; flex-direction: column; gap: calc(40 * var(--u)); }
+.band { display: flex; align-items: center; gap: calc(40 * var(--u)); padding: calc(32 * var(--u)) calc(40 * var(--u)); }
+.band__main { flex: 1; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.band__main .inline { gap: calc(10 * var(--u)); }
+.band__side { display: flex; flex-direction: column; align-items: flex-end; gap: calc(12 * var(--u)); }
+.band__states { gap: calc(8 * var(--u)); }
+.s15__pair { display: grid; grid-template-columns: calc(680 * var(--u)) calc(680 * var(--u)); gap: calc(40 * var(--u)); align-items: start; }
+.vcard__head { display: flex; align-items: center; gap: calc(12 * var(--u)); padding-bottom: calc(20 * var(--u)); }
+.vsect { display: flex; flex-direction: column; gap: calc(8 * var(--u)); padding: calc(20 * var(--u)) 0; border-top: var(--p-line-w) solid var(--p-line); }
+.vsect .p-strong2 { margin-bottom: calc(-4 * var(--u)); }
+.vsect--list { gap: calc(10 * var(--u)); padding-bottom: 0; }
+.incl { display: flex; gap: calc(10 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)); }
+.incl::before { content: "·"; font-weight: var(--fw-strong); color: var(--p-text-4); }
+.vcard__foot { padding-top: calc(24 * var(--u)); }
+.vcard__foot--act { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); }
+
+/* 16 · #agreement · 합의와 작업 기록 (Figma 103:512 · S10 회신 → S11 일정 → 단계표 → S12 기록) */
+.s16 { display: flex; flex-direction: column; gap: calc(96 * var(--u)); }
+.s16__top { display: flex; gap: calc(40 * var(--u)); align-items: flex-start; }
+.s16__reply { width: calc(760 * var(--u)); gap: calc(16 * var(--u)); }
+.s16__reply .field { min-height: calc(42 * var(--u)); padding: calc(8 * var(--u)) 0; }
+.s16__sched { width: calc(600 * var(--u)); gap: calc(16 * var(--u)); }
+/* S11 일정: 03과 같은 두 줄 그래픽(.lanes). 들어오기 전에는 03처럼 겹치고, 들어오면 이번 출시 · 다음 검수로 나뉜다 */
+.lanes--card { --label: calc(132 * var(--u)); --row-h: calc(40 * var(--u)); --row-gap: calc(20 * var(--u)); padding-top: calc(40 * var(--u)); padding-bottom: calc(48 * var(--u)); }
+.lanes--card .lane { align-items: center; }
+.lanes--card .lane__label { flex-direction: row; align-items: center; flex-wrap: wrap; gap: calc(4 * var(--u)) calc(8 * var(--u)); }
+.lanes--card .lane__name { font-size: var(--fs-p); line-height: var(--lh-p); }
+.lanes--card .bar { padding: 0 calc(12 * var(--u)); border-radius: calc(10 * var(--u)); font-size: var(--fs-p-small); line-height: var(--lh-p-small); }
+.lanes--card .lanes__overlap { top: calc(32 * var(--u)); bottom: calc(40 * var(--u)); }
+.lanes--card .lanes__axis { bottom: calc(26 * var(--u)); }
+.lanes__cols { position: absolute; top: 0; left: var(--label); right: 0; height: calc(24 * var(--u)); }
+.lanes__col {
+  position: absolute;
+  top: 0;
+  left: calc(var(--from) * 1%);
+  width: calc((var(--to) - var(--from)) * 1%);
+  padding-left: calc(8 * var(--u));
+  border-left: calc(2 * var(--u)) dashed var(--c-step-line);
+  font-size: var(--fs-p-small);
+  line-height: var(--lh-p-small);
+  font-weight: var(--fw-strong);
+  color: var(--p-text-2);
+}
+.lanes__col:first-child { border-left: 0; padding-left: 0; }
+.sched-legend { display: flex; flex-direction: column; gap: calc(6 * var(--u)); padding-top: calc(12 * var(--u)); border-top: var(--p-line-w) solid var(--p-line); font-size: var(--fs-p); line-height: var(--lh-p); }
+.sched-legend li { display: flex; gap: calc(10 * var(--u)); }
+.sched-legend__when { width: calc(72 * var(--u)); flex: none; font-weight: var(--fw-strong); color: var(--p-text-2); }
+.sched-legend__text { color: var(--p-text); }
+.lanes__overlap--before { opacity: 0; }
+.motion .lanes--card .bar,
+.motion .lanes--card .lanes__overlap--before { transition: left 720ms var(--ease-out), width 720ms var(--ease-out), opacity 480ms var(--ease-out), border-color 480ms, box-shadow 480ms; }
+.motion .lanes--card:not(.is-reached) .lanes__overlap--before { opacity: 1; }
+.motion .lanes--card:not(.is-reached) .bar--now { --from: 42; --to: 94; box-shadow: none; border: calc(2 * var(--u)) dashed var(--p-blue); }
+.motion .lanes--card:not(.is-reached) .bar--next { --from: 42; --to: 94; opacity: 0; }
+.motion .lanes--card:not(.is-reached) .bar--agree > span { opacity: 0; }
+.motion .lanes--card .bar--agree > span { transition: opacity 360ms 480ms; }
+.stages { display: grid; grid-template-columns: calc(280 * var(--u)) calc(346 * var(--u)) calc(346 * var(--u)) calc(346 * var(--u)); padding: calc(36 * var(--u)) calc(40 * var(--u)); }
+.stages__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  min-height: calc(108 * var(--u));
+  padding-right: calc(20 * var(--u));
+  border-top: var(--p-line-w) solid var(--p-line);
+}
+.stages__cell--head { min-height: calc(40 * var(--u)); padding-bottom: calc(16 * var(--u)); border-top: 0; justify-content: flex-start; }
+.stages__cell--item { flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(10 * var(--u)); }
+.stages__cell--item .prow__title { flex: none; }
+/* 단계표: 합의 → 이행 → 청구 열 순서로 채워진다 */
+.motion .col-in { transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); transition-delay: calc(var(--i, 0) * 280ms); }
+.motion .s16__stages:not(.is-reached) .col-in { opacity: 0; transform: translateX(calc(-12 * var(--u))); transition-delay: 0s; }
+.s16__note { margin-top: calc(24 * var(--u)); }
+.s16__log { display: flex; align-items: center; gap: calc(80 * var(--u)); }
+.s16__log .log { width: calc(860 * var(--u)); }
+.log__row--added { background: var(--p-green-soft); }
+.log__row--added .log__work { font-weight: var(--fw-strong); }
+.sum { width: calc(460 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.sum__before, .sum__after { font-size: var(--fs-section); line-height: var(--lh-section); font-weight: var(--fw-strong); }
+.sum__before { color: var(--p-text-4); }
+.sum__after { color: var(--p-text); }
+.sum__add { font-size: var(--fs-feature); line-height: var(--lh-feature); font-weight: var(--fw-strong); color: var(--p-plus); }
+.sum__note { margin-top: calc(16 * var(--u)); color: var(--c-light-sub); }
+/* 기록 9행 추가와 36 → 38시간 */
+.motion .log__row--added,
+.motion .sum__add,
+.motion .sum__after { transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+.motion .sum__add { transition-delay: 520ms; }
+.motion .sum__after { transition-delay: 900ms; }
+.motion .s16__log:not(.is-reached) .log__row--added { opacity: 0; transform: translateY(calc(-12 * var(--u))); }
+.motion .s16__log:not(.is-reached) .sum__add,
+.motion .s16__log:not(.is-reached) .sum__after { opacity: 0; transform: translateY(calc(12 * var(--u))); transition-delay: 0s; }
+
+/* 15: 예상 17시간은 그대로, 산정 가정이 확정 조건으로 바뀐다 */
+.swap { display: inline-grid; }
+.swap > * { grid-area: 1 / 1; justify-self: start; }
+.swap__from { visibility: hidden; }
+.motion .swap > *, .motion .swap-in { transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out), visibility 0s; }
+.motion .s15__after:not(.is-reached) .swap__from { visibility: visible; }
+.motion .s15__after:not(.is-reached) .swap__to { opacity: 0; }
+.motion .s15__after.is-reached .swap__from { opacity: 0; transition: opacity 300ms, visibility 0s 300ms; }
+.motion .s15__after.is-reached .swap__to { transition-delay: 240ms; }
+.motion .s15__after.is-reached .swap-in { transition-delay: 560ms; }
+.motion .s15__after.is-reached .swap-in--late { transition-delay: 1000ms; }
+.motion .s15__after:not(.is-reached) .swap-in { opacity: 0; transform: translateY(calc(8 * var(--u))); }

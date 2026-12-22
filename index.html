@@ -1,27 +1,856 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ziper — 짚어</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#141516;color:#fafafa;font:18px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.025em}
-main{width:min(90%,1400px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 0}
-header,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#b8bec8;gap:12px;flex-wrap:wrap}
-strong{font:700 32px Arial;letter-spacing:-.06em;color:#fff}section{padding:10vh 0}h1{font-size:clamp(32px,3.125vw,60px);line-height:1.25;letter-spacing:-.05em;font-weight:600;margin:0 0 36px}em{color:#70aaff;font-style:normal}p{max-width:510px;color:#c6cad1}button{font:inherit;font-size:16px;background:none;color:white;border:1px solid #666;border-radius:40px;padding:12px 24px;cursor:pointer}button:hover{border-color:white}small{color:#91baff;font-size:14px}
-</style>
+<title>Ziper, 짚어</title>
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/ui.css">
+<link rel="stylesheet" href="assets/css/sections/01-hero.css">
+<link rel="stylesheet" href="assets/css/sections/02-03-intro.css">
+<link rel="stylesheet" href="assets/css/sections/04-06-hypothesis.css">
+<link rel="stylesheet" href="assets/css/sections/07-position.css">
+<link rel="stylesheet" href="assets/css/sections/09-20-brand.css">
+<link rel="stylesheet" href="assets/css/sections/10-system.css">
+<link rel="stylesheet" href="assets/css/sections/11-demo.css">
+<link rel="stylesheet" href="assets/css/sections/11-overview.css">
+<link rel="stylesheet" href="assets/css/sections/12-14-flow.css">
+<link rel="stylesheet" href="assets/css/sections/15-16-records.css">
+<link rel="stylesheet" href="assets/css/sections/17-18-checks.css">
+<link rel="stylesheet" href="assets/css/sections/19-renewal.css">
+<style id="ziper-brand">:root{--symbol-w:144;--symbol-h:192;--symbol-cx:0.5;--symbol-cy:0.5;--symbol-tipx:0.5;--symbol-tipy:1;--wordmark-w:124.74;--wordmark-h:52.66;}#hero{--c-hero-bg:#171717;--bubble-l:#F5F5F5;--bubble-l-text:#171717;--bubble-r:#525252;--bubble-r-text:#F5F5F5;--tooth-l:#B2B2B2;--tooth-r:#707070;--word-x:897.63;--word-y:644.96;--word-w:124.74;--word-h:52.66;}</style>
 </head>
 <body>
-<main>
-<header><strong>Ziper</strong><span>제품 소개 · 배포 확인용</span></header>
-<section><h1>AI가 <em>짚어주고,</em><br>사람이 결정합니다.</h1>
-<p>고객의 요청에서 계약과 달라지는 일을 확인하고, 이번에 맡을 범위와 비용을 정합니다.</p></section>
-<footer><button type="button" id="check">버튼 동작 확인 ↗</button><small role="status" id="result"></small></footer>
-</main>
-<script>
-document.querySelector('#check').addEventListener('click',()=>{
- document.querySelector('#result').textContent='JavaScript 정상 작동 · 화면 너비 '+window.innerWidth+'px';
-});
-</script>
-</body></html>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-ck" viewBox="0 0 20 20"><rect width="20" height="20" rx="6" fill="#3182F6"/><path d="M5 10.5L8.5 14L15 7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip" href="#opening" data-c="site.skip">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="topbar__inner wrap">
+      <a class="topbar__brand" href="#hero" data-c="site.brand">Ziper</a>
+      <nav class="topbar__nav" aria-label="발표 목차">
+        <ul>
+          <li><a href="#opening" data-nav data-c="site.nav.0.label">도입</a></li>
+          <li><a href="#hypothesis" data-nav data-c="site.nav.1.label">조사</a></li>
+          <li><a href="#brand" data-nav data-c="site.nav.2.label">브랜드</a></li>
+          <li><a href="#demo" data-nav data-c="site.nav.3.label">시연</a></li>
+          <li><a href="#checks" data-nav data-c="site.nav.4.label">검증</a></li>
+          <li><a href="#renewal" data-nav data-c="site.nav.5.label">갱신</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 01 · #hero · 브랜드 모션 (SVG 인수인계 v1 hero_states.json = Figma 90:413). 자동 재생 한 번, 스크롤은 막지 않는다 ===== -->
+    <section class="hero" id="hero" data-section="01" data-theme="hero" aria-labelledby="s01-t">
+      <h1 class="vh" id="s01-t"><span data-c="sec.01.body">Ziper</span> · <span data-c="sec.01.title">문자 안내도 같이 부탁드립니다.</span></h1>
+      <div class="hero__scene" aria-hidden="true">
+        <div class="hero__bubbles">
+          <div class="hb hb--L" data-n="L24"><span data-c="det.01.messages.0">문자 안내도 같이 부탁드립니다.</span></div>
+          <div class="hb hb--R" data-n="R23"><span data-c="det.01.messages.1">기존 문구만 바꾸면 될까요?</span></div>
+          <div class="hb hb--L" data-n="L22"><span data-c="det.01.messages.2">VIP 회원에게만 따로 보내주세요.</span></div>
+          <div class="hb hb--R" data-n="R21"><span data-c="det.01.messages.3">두 번 연속 실패하면 한 번 더요.</span></div>
+          <div class="hb hb--L" data-n="L20"><span data-c="det.01.messages.4">이번 출시까지 가능할까요?</span></div>
+          <div class="hb hb--R" data-n="R19"><span data-c="det.01.messages.5">발송 이력에서도 볼 수 있으면 좋겠어요.</span></div>
+          <div class="hb hb--L" data-n="L18"><span data-c="det.01.messages.6">지난번처럼 이번에도 부탁드려요.</span></div>
+        </div>
+        <div class="hero__teeth"></div>
+        <img class="hero__handle" data-asset-src="heroSymbol" src="assets/img/symbol/symbol-a3-blue.svg" alt="">
+        <img class="hero__word" data-asset-src="heroWordmark" src="assets/img/wordmark/wordmark-c-light.svg" alt="">
+      </div>
+    </section>
+
+    <!-- ===== 02 · #opening · 숫자 장면 (Figma 111:528). 지원 기록은 16·19와 같은 데이터 ===== -->
+    <section class="sec s02sec" id="opening" data-section="02" data-theme="hero" aria-labelledby="s02-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">02</span><span data-c="sec.02.label">제품 소개</span></p>
+        <h2 class="sec__title" id="s02-t" data-c="sec.02.title">무상 지원 38시간. 추가 청구 0원.</h2>
+        </div>
+        <div class="s02">
+          <div class="s02__row">
+            <div class="say say--L s02__say"><p class="say__who" data-c="det.02.quoteLabel">발주사 · 갱신 회의</p><p class="say__bubble" data-c="sec.02.body" data-unquote>지난번처럼 이번에도 해주실 수 있죠?</p></div>
+            <div class="rec" aria-label="지원 기록 9건">
+              <p class="rec__head"><span class="rec__title" data-c="det.02.logHead">지원 기록 · 한 계약 기간</span><span class="rec__col" data-c="det.02.logCharge">추가 청구</span></p>
+              <ol class="rec__rows">
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.0.work">연동 설정 안내</span><span class="rec__hours" data-c="demo.supportLog.0.hours" data-suffix="시간">1.5시간</span><span class="rec__charge" data-c="demo.supportLog.0.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.1.work">긴급 오류 원인 분석</span><span class="rec__hours" data-c="demo.supportLog.1.hours" data-suffix="시간">2.5시간</span><span class="rec__charge" data-c="demo.supportLog.1.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.2.work">정산 자료 추출 1차</span><span class="rec__hours" data-c="demo.supportLog.2.hours" data-suffix="시간">6시간</span><span class="rec__charge" data-c="demo.supportLog.2.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.3.work">환불 메일 문구 교체</span><span class="rec__hours" data-c="demo.supportLog.3.hours" data-suffix="시간">2시간</span><span class="rec__charge" data-c="demo.supportLog.3.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.4.work">결제 재시도 기준 검토</span><span class="rec__hours" data-c="demo.supportLog.4.hours" data-suffix="시간">3시간</span><span class="rec__charge" data-c="demo.supportLog.4.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.5.work">정산 자료 추출 2차</span><span class="rec__hours" data-c="demo.supportLog.5.hours" data-suffix="시간">6시간</span><span class="rec__charge" data-c="demo.supportLog.5.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.6.work">쿠폰 오류 재현 지원</span><span class="rec__hours" data-c="demo.supportLog.6.hours" data-suffix="시간">9시간</span><span class="rec__charge" data-c="demo.supportLog.6.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.7.work">정산 자료 추출 3차</span><span class="rec__hours" data-c="demo.supportLog.7.hours" data-suffix="시간">6시간</span><span class="rec__charge" data-c="demo.supportLog.7.additionalCharge" data-suffix="원">0원</span></li>
+              <li class="rec__row"><span class="rec__work" data-c="demo.supportLog.8.work">CR-042 R-2 VIP 문자</span><span class="rec__hours" data-c="demo.supportLog.8.hours" data-suffix="시간">2시간</span><span class="rec__charge" data-c="demo.supportLog.8.additionalCharge" data-suffix="원">0원</span></li>
+              </ol>
+              <p class="rec__total"><span class="rec__work" data-c="det.02.total.count">9건</span><span class="rec__hours" data-c="det.02.total.hours">38시간</span><span class="rec__charge" data-c="det.02.total.charge">0원</span></p>
+              <p class="rec__note" data-c="det.02.note">제품의 사용 과정을 설명하기 위해 구성한 예시입니다.</p>
+            </div>
+          </div>
+          <div class="definition">
+            <img class="definition__symbol" data-asset-src="heroSymbol" src="assets/img/symbol/symbol-a3-blue.svg" alt="">
+            <p class="definition__text" data-c="sec.02.extras.0" data-split="sentence">여러 프로젝트를 맡은 PM에게 AI가 계약과 달라지는 일을 짚어줍니다.<br>어디까지 맡을지는 PM이 결정합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 · #collision · 검수 일정 겹침 (Figma 111:587). 같은 그래픽을 16 일정 카드에서 다시 쓴다. 요일·자동 배정 없음 ===== -->
+    <section class="sec s03sec" id="collision" data-section="03" data-theme="light" aria-labelledby="s03-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">03</span><span data-c="sec.03.label">프로젝트 배경</span></p>
+        <h2 class="sec__title" id="s03-t" data-c="sec.03.title">출시는 두 건, 검수 담당자는 한 명</h2>
+        <p class="sec__body" data-c="sec.03.body">먼저 잡아 둔 검수 일정에 다른 발주사의 추가 요청이 겹쳤습니다.</p>
+        </div>
+        <div class="lanes lanes--wide">
+          <p class="lanes__overlap" style="--from:42;--to:70"><span class="lanes__overlap-label" data-c="det.03.overlap">겹치는 기간 · 같은 검수 담당자 1명</span></p>
+          <div class="lane">
+            <div class="lane__label"><p class="lane__name" data-c="det.03.rows.0.name">다른 프로젝트</p><p class="lane__sub" data-c="det.03.rows.0.sub">출시 검수 확정 · 같은 검수 담당자 1명</p></div>
+            <div class="lane__track"><span class="bar bar--fixed" style="--from:12;--to:70"><span data-c="det.03.rows.0.bar">출시 검수 · 확정</span></span></div>
+          </div>
+          <div class="lane">
+            <div class="lane__label"><p class="lane__name" data-c="det.03.rows.1.name">결제 운영</p><p class="lane__sub" data-c="det.03.rows.1.sub">추가 요청 접수 · 같은 기간에 검수 희망</p></div>
+            <div class="lane__track"><span class="bar bar--ask" style="--from:42;--to:94"><span data-c="det.03.rows.1.bar">검수 희망 · 추가 요청</span></span></div>
+          </div>
+          <p class="lanes__axis"><span data-c="det.03.axis">시간 →</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 · #hypothesis · 초기 가설 (Figma 111:608). 세 시점은 18의 세 과제와 같은 순서 ===== -->
+    <section class="sec" id="hypothesis" data-section="04" data-theme="white" aria-labelledby="s04-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">04</span><span data-c="sec.04.label">문제 정의</span></p>
+        <h2 class="sec__title" id="s04-t" data-c="sec.04.title">견적에서 빠진 일은 모두 놓친 청구일까요?</h2>
+        <p class="sec__body" data-c="sec.04.body">처음에는 계약 이후 늘어난 일을 찾으면 추가 비용을 협의할 수 있다고 봤습니다.</p>
+        </div>
+        <div class="s04">
+          <div class="fork"><div class="reuse"><p class="reuse__label" data-c="det.04.reuseLabel">02와 같은 기록</p><p class="reuse__value" data-c="det.04.reuse">추가 청구 0원</p></div><div class="fork__qs"><p class="pill" data-c="det.04.questions.0">이번만 지원하기로 했나?</p><p class="pill" data-c="det.04.questions.1">비용을 협의할 기회를 놓쳤나?</p></div></div>
+          <div class="moments"><p class="moments__label" data-c="det.04.momentsLabel">세 시점 · 18 사용성 테스트의 세 과제와 같은 순서</p><ol class="moments__list"><li class="moment"><span class="moment__no">01</span><p class="moment__text" data-c="det.04.moments.0">발주사에 첫 답장을 쓸 때</p></li><li class="moment"><span class="moment__no">02</span><p class="moment__text" data-c="det.04.moments.1">답변을 받고 견적을 고칠 때</p></li><li class="moment"><span class="moment__no">03</span><p class="moment__text" data-c="det.04.moments.2">다음 계약을 준비할 때</p></li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 · #research · 외부 조사 (Figma 111:637). 27.3%는 한 번만 크게(120/120). 38시간과 연결하지 않는다 ===== -->
+    <section class="sec" id="research" data-section="05" data-theme="light" aria-labelledby="s05-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">05</span><span data-c="sec.05.label">데스크 리서치</span></p>
+        <h2 class="sec__title" id="s05-t" data-c="sec.05.title">계약 뒤에도 과업은 바뀝니다.</h2>
+        <p class="sec__body" data-c="sec.05.body">2018년 국내 공공 SW 사업 실태조사에서 참여 기업의 27.3%가 과업 변경을 경험했습니다.</p>
+        </div>
+        <div class="stat">
+          <p class="stat__value" data-c="det.05.stat">27.3%</p>
+          <div class="stat__meta">
+            <p class="stat__label" data-c="det.05.statLabel">과업 변경을 경험한 참여 기업 비율</p>
+            <p class="stat__scope" data-c="det.05.statScope">2018년 · 국내 공공 SW 사업 참여 기업 대상 실태조사</p>
+            <p class="stat__src"><span data-c="sec.05.extras.0">과학기술정보통신부 2020. 4. 22. 보도자료 인용 · 2018년 공공 SW 사업 실태조사</span><a class="link" data-c="det.05.link.label" data-href="det.05.link.url" href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156386721" target="_blank" rel="noopener noreferrer">출처 보기</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 · #insight · 설계 질문 (Figma 114:534). 인용·빈도 없음 ===== -->
+    <section class="sec" id="insight" data-section="06" data-theme="dark" aria-labelledby="s06-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">06</span><span data-c="sec.06.label">사용자 리서치</span></p>
+        <h2 class="sec__title" id="s06-t" data-c="sec.06.title">이번만 지원한 일은 어떻게 구분할까요?</h2>
+        <p class="sec__body" data-c="sec.06.body">0원만으로는 당시 지원한 이유를 알 수 없습니다.</p>
+        </div>
+        <div class="why"><div class="reuse"><p class="reuse__label" data-c="det.06.reuseLabel">02와 같은 기록</p><p class="reuse__value" data-c="det.06.reuse">추가 청구 0원</p></div><p class="pill pill--ask" data-c="det.06.question">이 작업은 왜 비용을 받지 않았을까요?</p></div>
+      </div>
+    </section>
+
+    <!-- ===== 07 · #position · 경쟁 서비스 분석 (Figma 114:548). 점수·우열 없음 · 출처 링크 3개 ===== -->
+    <section class="sec" id="position" data-section="07" data-theme="light" aria-labelledby="s07-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">07</span><span data-c="sec.07.label">경쟁 서비스 분석</span></p>
+        <h2 class="sec__title" id="s07-t" data-c="sec.07.title">“지난번에 이 작업은 왜 견적에서 뺐죠?”</h2>
+        <p class="sec__body" data-c="sec.07.body">PM이 지난 요청을 열고 당시 지원 이유와 실제 작업 시간을 함께 확인하도록 설계했습니다.</p>
+        </div>
+        <div class="s07">
+          <div class="cmp">
+            <div class="cmp__head" aria-hidden="true"><span data-c="det.07.colTool">도구</span><span data-c="det.07.colWork">수행 업무</span></div>
+          <div class="cmp__row">
+            <p class="cmp__tool"><span data-c="det.07.rows.0.tool">Scovara</span></p>
+            <p class="cmp__work" data-c="det.07.rows.0.work">고객 요청과 계약 범위를 대조하고 근거를 보여줍니다. 담당자가 대응을 결정합니다.</p>
+          </div>
+          <div class="cmp__row">
+            <p class="cmp__tool"><span data-c="det.07.rows.1.tool">Scoro + Claude·ChatGPT</span></p>
+            <p class="cmp__work" data-c="det.07.rows.1.work">Scoro에서 청구·비청구 시간을 구분합니다. 연결한 AI에서 프로젝트 데이터도 조회할 수 있습니다.</p>
+          </div>
+          <div class="cmp__row cmp__row--ours">
+            <p class="cmp__tool"><span data-c="det.07.rows.2.tool">Ziper</span></p>
+            <p class="cmp__work" data-c="det.07.rows.2.work">PM이 요청 하나를 열어 당시 무상 지원 사유와 실제 작업 시간을 함께 확인합니다.</p>
+          </div>
+          </div>
+          <div class="source"><p class="src-links"><a class="src-link" data-c="det.07.sources.0.label" data-href="det.07.sources.0.url" href="https://scovara.app/" target="_blank" rel="noopener noreferrer">출처 · Scovara</a><a class="src-link" data-c="det.07.sources.1.label" data-href="det.07.sources.1.url" href="https://support.scoro.com/hc/en-us/articles/38888713130253" target="_blank" rel="noopener noreferrer">출처 · Scoro 시간 기록</a><a class="src-link" data-c="det.07.sources.2.label" data-href="det.07.sources.2.url" href="https://www.scoro.com/blog/2025-version-update-year-end-recap/" target="_blank" rel="noopener noreferrer">출처 · Scoro 2025 업데이트</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 08 · #business · 팀 구독 가설 (Figma 114:577). 시간은 측정 전. 07 비교 반복·절감 막대·가격 없음 ===== -->
+    <section class="sec" id="business" data-section="08" data-theme="white" aria-labelledby="s08-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">08</span><span data-c="sec.08.label">제품 전략</span></p>
+        <h2 class="sec__title" id="s08-t" data-c="sec.08.title">찾는 시간이 줄어도, 기록하는 시간이 더 늘면 어떨까요?</h2>
+        <p class="sec__body" data-c="sec.08.body">PM과 사업 책임자가 함께 계약 갱신을 준비하는 팀부터, 기록과 검토에 드는 시간을 비교합니다.</p>
+        </div>
+        <div class="stages2"><div class="stage"><p class="stage__kicker" data-c="det.08.steps.0.kicker">요청 접수</p><p class="stage__value" data-c="det.08.steps.0.value">처음 기록하는 시간</p><p class="stage__note" data-c="det.08.steps.0.note">자료 연결과 사유 입력</p><p class="stage__time"><span data-c="det.08.pending">측정 전</span></p></div><span class="stages2__arrow" aria-hidden="true">→</span><div class="stage"><p class="stage__kicker" data-c="det.08.steps.1.kicker">계약 갱신</p><p class="stage__value" data-c="det.08.steps.1.value">다시 찾는 시간</p><p class="stage__note" data-c="det.08.steps.1.note">지원 이유 확인과 조건 정리</p><p class="stage__time"><span data-c="det.08.pending">측정 전</span></p></div></div>
+      </div>
+    </section>
+
+    <!-- ===== 09 · #brand · 브랜딩 (Figma 155:788). Ziper, 짚어 → Brand Concept → Visual Motif → Brand Identity → A3 손끝이 ‘VIP 회원’을 짚는다 ===== -->
+    <section class="sec s09sec" id="brand" data-section="09" data-theme="hero" aria-labelledby="s09-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">09</span><span data-c="sec.09.label">브랜딩</span></p>
+        <h2 class="sec__title" id="s09-t" data-c="sec.09.title">Ziper, 짚어</h2>
+        <p class="sec__body" data-c="sec.09.body">AI가 짚어주고, 사람이 결정합니다.</p>
+        </div>
+        <div class="b09">
+          <div class="b09__block b09__concept" data-step data-line="0.8">
+            <p class="b09__label" data-c="det.09.conceptLabel">Brand Concept</p>
+            <p class="b09__concept-text rv" data-c="det.09.concept">흩어진 요청을 연결하고,<br>중요한 조건을 짚어줍니다.</p>
+          </div>
+          <div class="b09__block" data-step data-line="0.75">
+            <p class="b09__label" data-c="det.09.motifLabel">Visual Motif</p>
+            <ol class="motifs">
+            <li class="motif rv" style="--i:0"><img class="motif__art" src="assets/img/brand09/motif-01-zipper-interlock.svg" alt="" width="320" height="400"><p class="motif__no" data-c="det.09.motifs.0.no">01</p><p class="motif__name" data-c="det.09.motifs.0.name" data-split="sentence">실제 지퍼의 결합 구조</p></li>
+            <li class="motif rv" style="--i:1"><img class="motif__art" src="assets/img/brand09/motif-02-slider-fingertip.svg" alt="" width="320" height="400"><p class="motif__no" data-c="det.09.motifs.1.no">02</p><p class="motif__name" data-c="det.09.motifs.1.name" data-split="sentence">지퍼 손잡이와<br>아래를 짚는 손끝</p></li>
+            <li class="motif rv" style="--i:2"><img class="motif__art" src="assets/img/brand09/motif-03-fingertip-nail.svg" alt="" width="320" height="400"><p class="motif__no" data-c="det.09.motifs.2.no">03</p><p class="motif__name" data-c="det.09.motifs.2.name" data-split="sentence">내부 공간과<br>손톱의 조형적 유사성</p></li>
+            <li class="motif rv" style="--i:3"><img class="motif__art" src="assets/img/brand09/motif-04-symbol-a3.svg" alt="" width="320" height="400"><p class="motif__no" data-c="det.09.motifs.3.no">04</p><p class="motif__name" data-c="det.09.motifs.3.name" data-split="sentence">최종 심볼</p></li>
+            </ol>
+          </div>
+          <div class="b09__block">
+            <p class="b09__label" data-c="det.09.identityLabel">Brand Identity</p>
+            <ol class="idents">
+            <li class="ident ident--1" data-step data-line="0.8"><figure class="ident__fig"><span class="ident__art"><img src="assets/img/brand09/identity-01-connect.svg" alt="" width="440" height="320"></span><figcaption><p class="ident__key" data-c="det.09.identity.0.keyword">연결하다</p><p class="ident__motif" data-c="det.09.identity.0.motif">모티프 · 맞물리는 지퍼</p><p class="ident__text" data-c="det.09.identity.0.text">요청과 계약을 연결</p></figcaption></figure></li>
+            <li class="ident ident--2" data-step data-line="0.8"><figure class="ident__fig"><span class="ident__art"><img src="assets/img/brand09/identity-02-point.svg" alt="" width="440" height="320"></span><figcaption><p class="ident__key" data-c="det.09.identity.1.keyword">짚어주다</p><p class="ident__motif" data-c="det.09.identity.1.motif">모티프 · 손끝</p><p class="ident__text" data-c="det.09.identity.1.text">확인할 조건을 강조</p></figcaption></figure></li>
+            <li class="ident ident--3" data-step data-line="0.8"><figure class="ident__fig"><span class="ident__art"><img src="assets/img/brand09/identity-03-open.svg" alt="" width="440" height="320"></span><figcaption><p class="ident__key" data-c="det.09.identity.2.keyword">열다</p><p class="ident__motif" data-c="det.09.identity.2.motif">모티프 · 열리는 지퍼</p><p class="ident__text" data-c="det.09.identity.2.text">다음 계약의 가능성 발견</p></figcaption></figure></li>
+            </ol>
+          </div>
+          <div class="s09" data-step data-line="0.6">
+            <img class="s09__word" data-asset-src="wordmark" src="assets/img/wordmark/wordmark-c-light.svg" alt="Ziper">
+            <p class="s09__mail"><span data-c="det.09.example"><mark class="hl" data-pair="r2">VIP 회원</mark>에게는 별도 문자를 보내고,</span></p>
+            <img class="s09__tip" data-asset-src="heroSymbol" src="assets/img/symbol/symbol-a3-blue.svg" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10 · #system · 선택 · 디자인 시스템 (기본 비활성, 주소 ?enable=10 으로 확인) ===== -->
+    <section class="sec" id="system" data-section="10" data-theme="light" aria-labelledby="s10-t" hidden>
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">10</span><span data-c="sec.10.label">디자인 시스템</span></p>
+        <h2 class="sec__title" id="s10-t" data-c="sec.10.title">같은 요청이 화면에서 어떻게 달라질까요?</h2>
+        <p class="sec__body" data-c="sec.10.body">VIP 문자 요청 한 건에서 근거와 확인 질문, PM의 결정을 비교해 보세요.</p>
+        </div>
+        <div class="sys__tabs" role="tablist" aria-labelledby="s10-t">
+          <button class="sys__tab" type="button" role="tab" id="sys-tab-0" aria-controls="sys-panel-0" aria-selected="true" tabindex="0" data-c="demo.ui.s10.tabs.0">요청 항목</button>
+          <button class="sys__tab" type="button" role="tab" id="sys-tab-1" aria-controls="sys-panel-1" aria-selected="false" tabindex="-1" data-c="demo.ui.s10.tabs.1">AI 근거</button>
+          <button class="sys__tab" type="button" role="tab" id="sys-tab-2" aria-controls="sys-panel-2" aria-selected="false" tabindex="-1" data-c="demo.ui.s10.tabs.2">PM 결정</button>
+          <button class="sys__tab" type="button" role="tab" id="sys-tab-3" aria-controls="sys-panel-3" aria-selected="false" tabindex="-1" data-c="demo.ui.s10.tabs.3">회신</button>
+        </div>
+        <div class="sys__panels">
+          <div class="pcard sys__panel" role="tabpanel" id="sys-panel-0" aria-labelledby="sys-tab-0" tabindex="0">
+            <div class="prow"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--orange" data-badge="demo.ui.s12.ask.badge">판단 필요</span></div>
+          </div>
+          <div class="pcard sys__panel" role="tabpanel" id="sys-panel-1" aria-labelledby="sys-tab-1" tabindex="0">
+            <div class="ai-box"><p class="ai-box__who"><span class="chip chip--blue" data-c="demo.ui.common.ai">AI</span><span class="ai-box__tag" data-c="demo.ui.s12.ask.aiTag">계약 근거 · 문서에서 확인되지 않음</span></p><p class="p-text" data-c="demo.ui.s12.ask.answer">VIP 별도 발송 조건은 해당 문서에서 확인되지 않습니다.</p></div><div class="quote"><div><p class="quote__doc" data-c="demo.ui.s12.ask.sourceDoc">기능명세서 v1.0 · 14쪽</p><p class="quote__text" data-c="demo.ui.s12.ask.sourceQuote">전체 회원 공통 안내 문구 1종</p></div><span class="badge badge--green" data-badge="demo.ui.s12.ask.sourceBadge">문서에 있음</span></div>
+          </div>
+          <div class="pcard sys__panel" role="tabpanel" id="sys-panel-2" aria-labelledby="sys-tab-2" tabindex="0">
+            <div class="decide decide--green"><div class="prow prow--bare"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--green" data-badge="demo.ui.s13.decide.r2Badge">이번만 무상 지원 · 선택</span></div><p class="p-label" data-c="demo.ui.s13.decide.reasonLabel">이유</p><p class="p-text" data-c="demo.ui.s13.decide.r2Reason">발주사가 명단을 주면 기존 방식으로 문자 한 종류를 보낼 수 있어 이번만 무상 지원합니다.</p></div>
+          </div>
+          <div class="pcard sys__panel" role="tabpanel" id="sys-panel-3" aria-labelledby="sys-tab-3" tabindex="0">
+            <p class="p-label" data-c="demo.ui.s10.question">PM · 발주사에 보낸 확인 질문</p><p class="p-text" data-c="demo.ui.s10.questionText">VIP 대상 명단은 운영팀에서 주실 수 있을까요?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 11 도입 · #overview · 대표 제품 화면 (Figma 136:661). 한 번만 보인다. #demo는 아래 11 실제 시연 시작 그대로 ===== -->
+    <div class="ov" id="overview" data-theme="light">
+      <div class="ov__stage">
+        <div class="ov__frame">
+          <p class="cap ov__cap"><span data-c="sec.11.label">핵심 기능</span></p>
+          <p class="vh" data-c="demo.ui.s11.overview.alt">Ziper 요청 분석 화면. 수신함에서 결제 운영 프로젝트의 CR-042 ‘결제 실패 안내 메시지 변경 요청’을 선택했고, AI가 메일에서 요청 항목 세 개를 나눴습니다.</p>
+          <div class="ovs" aria-hidden="true">
+            <div class="ovs-top">
+              <p class="ovs-top__brand" data-c="demo.ui.s11.overview.top.brand">Ziper</p>
+              <p class="ovs-top__path"><span class="ovs-top__crumb" data-c="demo.ui.s11.overview.top.path.0">요청 분석</span><span class="ovs-top__sep" aria-hidden="true">›</span><span class="ovs-top__crumb" data-c="demo.ui.s11.overview.top.path.1">결제 운영 프로젝트</span><span class="ovs-top__sep" aria-hidden="true">›</span><span class="ovs-top__crumb is-last" data-c="demo.ui.s11.overview.top.path.2">CR-042</span></p>
+              <p class="ovs-top__right"><span class="ovs-top__run" data-c="demo.ui.s11.overview.top.run">AI 실행 현황</span><span class="ovs-top__create" data-c="demo.ui.s11.overview.top.create">만들기</span><span class="ovs-top__me" data-c="demo.ui.s11.overview.top.account">PM</span></p>
+            </div>
+            <div class="ovs-body">
+              <div class="ovs-side" data-ov="dim">
+                <div class="ovs-menu"><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menu.0.label">업무 현황</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.0.count" hidden></span></p><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menu.1.label">프로젝트</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.1.count" hidden></span></p><p class="ovs-menu__item is-active"><span data-c="demo.ui.s11.overview.menu.2.label">요청 분석</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.2.count">4</span></p><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menu.3.label">제안 기회</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.3.count" hidden></span></p><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menu.4.label">제안·합의</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.4.count" hidden></span></p><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menu.5.label">청구</span><span class="ovs-menu__count" data-c="demo.ui.s11.overview.menu.5.count" hidden></span></p></div>
+                <div class="ovs-menu"><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menuBottom.0">도움말</span></p><p class="ovs-menu__item"><span data-c="demo.ui.s11.overview.menuBottom.1">설정</span></p></div>
+              </div>
+              <div class="ovs-inbox">
+                <div class="ovs-inbox__head" data-ov="dim"><p class="ovs-inbox__title" data-c="demo.ui.s11.overview.inbox.title">수신함</p><p class="ovs-inbox__scope" data-c="demo.ui.s11.overview.inbox.scope">전체 프로젝트</p></div>
+                <p class="ovs-search" data-ov="dim" data-c="demo.ui.s11.overview.inbox.search">제목이나 번호로 찾기</p>
+                <p class="ovs-tabs" data-ov="dim"><span class="ovs-tabs__tab is-on" data-c="demo.ui.s11.overview.inbox.tabs.0">전체 12</span><span class="ovs-tabs__tab" data-c="demo.ui.s11.overview.inbox.tabs.1">내 확인 필요 4</span><span class="ovs-tabs__tab" data-c="demo.ui.s11.overview.inbox.tabs.2">응답 대기 3</span></p>
+                <div class="ovs-reqs">
+                  <div class="ovs-req"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.0.title">정기결제 해지 사유 선택지 추가</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.0.meta">결제 운영 프로젝트 · CR-043</p><p class="ovs-req__state"><span class="badge badge--blue" data-badge="demo.ui.s11.overview.inbox.items.0.badge">분석 중</span><span data-c="demo.ui.s11.overview.inbox.items.0.info">항목 집계 중 · 오늘</span></p></div>
+                  <div class="ovs-req ovs-req--sel" data-ov="sel"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.1.title">결제 실패 안내 메시지 변경 요청</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.1.meta">결제 운영 프로젝트 · CR-042</p><p class="ovs-req__state"><span class="badge badge--orange" data-badge="demo.ui.s11.overview.inbox.items.1.badge">내 확인 필요</span><span data-c="demo.ui.s11.overview.inbox.items.1.info">항목 3개 · 오늘 10:05</span></p></div>
+                  <div class="ovs-req"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.2.title">월 정산 리포트 열 추가 요청</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.2.meta">결제 운영 프로젝트 · CR-041</p><p class="ovs-req__state"><span class="badge badge--neutral" data-badge="demo.ui.s11.overview.inbox.items.2.badge">응답 대기</span><span data-c="demo.ui.s11.overview.inbox.items.2.info">항목 2개 · 어제</span></p></div>
+                  <div class="ovs-req"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.3.title">관리자 권한 그룹 분리 문의</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.3.meta">다른 프로젝트 · CR-040</p><p class="ovs-req__state"><span class="badge badge--orange" data-badge="demo.ui.s11.overview.inbox.items.3.badge">내 확인 필요</span><span data-c="demo.ui.s11.overview.inbox.items.3.info">직접 등록 · 어제</span></p></div>
+                  <div class="ovs-req"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.4.title">쿠폰 중복 적용 오류 확인 요청</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.4.meta">결제 운영 프로젝트 · CR-039</p><p class="ovs-req__state"><span class="badge badge--orange" data-badge="demo.ui.s11.overview.inbox.items.4.badge">내 확인 필요</span><span data-c="demo.ui.s11.overview.inbox.items.4.info">항목 2개 · 2일 전</span></p></div>
+                  <div class="ovs-req"><p class="ovs-req__title" data-c="demo.ui.s11.overview.inbox.items.5.title">결제 수단 변경 화면 문구 수정</p><p class="ovs-req__meta" data-c="demo.ui.s11.overview.inbox.items.5.meta">다른 프로젝트 · CR-038</p><p class="ovs-req__state"><span class="badge badge--neutral" data-badge="demo.ui.s11.overview.inbox.items.5.badge">응답 대기</span><span data-c="demo.ui.s11.overview.inbox.items.5.info">항목 미집계 · 3일 전</span></p></div>
+                </div>
+              </div>
+              <div class="ovs-detail" data-ov="detail">
+                <div class="ovs-detail__content">
+                  <div class="ovs-title">
+                    <div><p class="ovs-title__main" data-c="demo.ui.s11.overview.detail.title">결제 실패 안내 메시지 변경 요청</p><p class="ovs-title__meta" data-c="demo.ui.s11.overview.detail.meta">CR-042 · 결제 운영 프로젝트 · 발주사 운영 담당</p></div>
+                    <span class="ovs-title__ai" data-c="demo.ui.s11.overview.detail.assistant">AI 어시스턴트</span>
+                  </div>
+                  <div class="ovs-focus" data-ov="focus">
+                    <div class="ovs-mail">
+                      <div class="ovs-mail__head"><p class="ovs-mail__title"><span class="ovs-strong" data-c="demo.ui.s11.overview.detail.mailHead">발주사 요청 메일 · 재구성</span><span class="ovs-cap" data-c="demo.ui.s11.overview.detail.mailTime">오늘 10:05 수신</span></p><p class="ovs-mail__open" data-c="demo.ui.s11.overview.detail.mailOpen">원문 펼치기</p></div>
+                      <p class="ovs-mail__text"><span data-c="demo.ui.s11.mail.lines.0.text">결제 실패 안내 문구를 변경하고 싶습니다.</span> <span class="ovs-em" data-c="demo.ui.s11.mail.lines.1.text"><mark class="hl" data-pair="r2">VIP 회원</mark>에게는 별도 문자를 보내고,</span><br><span class="ovs-em" data-c="demo.ui.s11.mail.lines.2.text"><mark class="hl" data-pair="r3">두 번 연속</mark> 결제에 실패하면 추가 안내도 부탁드립니다.</span></p>
+                      <p class="ovs-ai"><span class="chip chip--blue" data-c="demo.ui.common.ai">AI</span><span data-c="demo.ui.s11.overview.detail.aiSplit">메일에서 나눔 · 요청 항목 3 · 판단 필요 2</span></p>
+                    </div>
+                    <div class="ovs-items">
+                      <p class="ovs-items__head"><span class="ovs-strong" data-c="demo.ui.s11.overview.detail.itemsHead">요청 항목</span><span class="ovs-strong ovs-dimtext" data-c="demo.ui.s11.overview.detail.itemsCount">3</span><span class="ovs-cap" data-c="demo.ui.s11.overview.detail.itemsNeed">판단 필요 2</span></p>
+                      <div class="ovs-table">
+                        <p class="ovs-row ovs-row--head"><span class="ovs-row__no" data-c="demo.ui.s11.overview.detail.cols.0">번호</span><span class="ovs-row__title" data-c="demo.ui.s11.overview.detail.cols.1">항목</span><span class="ovs-row__state" data-c="demo.ui.s11.overview.detail.cols.2">상태</span></p>
+                        <div class="ovs-row"><span class="ovs-row__no" data-c="demo.ui.common.items.0.no">R-1</span><span class="ovs-row__title" data-c="demo.ui.common.items.0.title">문구 수정</span><span class="ovs-row__state"><span class="badge badge--neutral" data-badge="demo.ui.s11.list.badges.0">검토함</span></span></div>
+                        <div class="ovs-row ovs-row--sel"><span class="ovs-row__no" data-c="demo.ui.common.items.1.no">R-2</span><span class="ovs-row__title" data-c="demo.ui.common.items.1.title">VIP 문자</span><span class="ovs-row__state"><span class="badge badge--orange" data-badge="demo.ui.s11.list.badges.1">판단 필요</span></span></div>
+                        <div class="ovs-r2">
+                          <div class="ovs-box"><p class="ovs-box__who"><span class="chip chip--blue" data-c="demo.ui.common.ai">AI</span><span class="ovs-box__tag" data-c="demo.ui.s12.ask.aiTag">계약 근거 · 문서에서 확인되지 않음</span></p><p class="ovs-box__text" data-c="demo.ui.s12.ask.answer">VIP 별도 발송 조건은 해당 문서에서 확인되지 않습니다.</p></div>
+                          <div class="ovs-box ovs-box--pm"><p class="ovs-box__who"><span class="chip chip--pm" data-c="demo.ui.common.pm">PM</span><span class="ovs-strong" data-c="demo.ui.s11.overview.detail.pmLabel">PM 판단</span></p><p class="ovs-box__row"><span data-c="demo.ui.s11.overview.detail.pmState">판단 전</span><span class="ovs-btn-sm" data-c="demo.ui.s11.overview.detail.pmButton">판단하기</span></p></div>
+                        </div>
+                        <div class="ovs-row"><span class="ovs-row__no" data-c="demo.ui.common.items.2.no">R-3</span><span class="ovs-row__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</span><span class="ovs-row__state"><span class="badge badge--orange" data-badge="demo.ui.s11.list.badges.2">판단 필요</span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ovs-bar"><p class="ovs-bar__sel"><span class="ovs-cap" data-c="demo.ui.s11.overview.detail.selLabel">선택한 항목</span><span class="ovs-bar__chip" data-c="demo.ui.s11.overview.detail.sel">R-2 VIP 문자</span></p><span class="btn" data-c="demo.ui.s11.overview.detail.process">처리</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 11~16 제품 시연 진행 표시 (왼쪽 여백 세로형). 11 위쪽에서 나타나고 16이 끝나면 사라진다. 상단 목차는 이 구간에서 숨긴다 ===== -->
+    <nav class="dnav" aria-label="제품 시연 순서">
+      <ol class="dnav__list">
+        <li><a class="dnav__item" href="#demo" data-sec="11"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.0.no">1</span> <span class="dnav__label" data-c="site.demoNav.items.0.label">요청 분석</span></a></li>
+        <li><a class="dnav__item" href="#clarify" data-sec="12"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.1.no">2</span> <span class="dnav__label" data-c="site.demoNav.items.1.label">AI 분석</span></a></li>
+        <li><a class="dnav__item" href="#reply" data-sec="13"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.2.no">3</span> <span class="dnav__label" data-c="site.demoNav.items.2.label">대응 결정</span></a></li>
+        <li><a class="dnav__item" href="#estimate" data-sec="14"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.3.no">4</span> <span class="dnav__label" data-c="site.demoNav.items.3.label">추가 견적</span></a></li>
+        <li><a class="dnav__item" href="#revision" data-sec="15"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.4.no">5</span> <span class="dnav__label" data-c="site.demoNav.items.4.label">견적 재검토</span></a></li>
+        <li><a class="dnav__item" href="#agreement" data-sec="16"><span class="dnav__dot" aria-hidden="true"></span><span class="dnav__no" data-c="site.demoNav.items.5.no">6</span> <span class="dnav__label" data-c="site.demoNav.items.5.label">합의와 기록</span></a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 11 · #demo · S01 업무 현황 → S02 메일과 R-1~3 (Figma 95:431) ===== -->
+    <section class="sec s11sec" id="demo" data-section="11" data-theme="light" aria-labelledby="s11-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">11</span><span data-c="sec.11.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s11-t" data-c="sec.11.title">하나의 요청을 작업별로 나눕니다.</h2>
+        <p class="sec__body" data-c="sec.11.body">발주사가 보낸 메일 한 통에는 문구 수정, VIP 문자, 연속 실패 알림이라는 세 가지 작업이 담겨 있었습니다.</p>
+        </div>
+        <div class="s11" data-step data-line="0.62">
+          <div class="s11__status">
+            <div class="pcard s11__statuscard">
+              <p class="p-title" data-c="demo.ui.s11.status.label">업무 현황</p>
+              <div class="tile">
+                <p class="tile__text"><span class="tile__project" data-c="demo.ui.s11.status.rows.0.project">다른 프로젝트</span><span class="tile__sub" data-c="demo.ui.s11.status.rows.0.text">출시 검수</span></p>
+                <span class="badge badge--green" data-badge="demo.ui.s11.status.rows.0.badge">확정</span>
+              </div>
+              <div class="tile tile--focus">
+                <p class="tile__text"><span class="tile__project" data-c="demo.ui.s11.status.rows.1.project">결제 운영 · CR-042</span><span class="tile__sub" data-c="demo.ui.s11.status.rows.1.text">이번 출시 반영 요청</span></p>
+                <span class="badge badge--blue" data-badge="demo.ui.s11.status.rows.1.badge">새 요청</span>
+              </div>
+            </div>
+            <p class="s11__note" data-c="demo.ui.s11.status.note">두 일정의 검수 담당자는 한 명입니다.</p>
+          </div>
+          <div class="s11__cards">
+            <div class="pcard pcard--doc s11__mail">
+              <div class="phead phead--rule"><p class="p-title" data-c="demo.ui.s11.mail.title">발주사 요청 메일 · 재구성</p><p class="p-sub" data-c="demo.ui.s11.mail.meta">CR-042 · 결제 운영 프로젝트 · 수행사 PM 수신</p></div>
+              <div class="s11__lines">
+                <p class="mline" data-pair="r1"><span class="mline__gut"><span class="chip" data-c="demo.ui.common.items.0.no">R-1</span></span><span class="mline__text" data-c="demo.ui.s11.mail.lines.0.text">결제 실패 안내 문구를 변경하고 싶습니다.</span></p>
+                <p class="mline" data-pair="r2"><span class="mline__gut"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span></span><span class="mline__text" data-c="demo.ui.s11.mail.lines.1.text"><mark class="hl" data-pair="r2">VIP 회원</mark>에게는 별도 문자를 보내고,</span></p>
+                <p class="mline" data-pair="r3"><span class="mline__gut"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span></span><span class="mline__text" data-c="demo.ui.s11.mail.lines.2.text"><mark class="hl" data-pair="r3">두 번 연속</mark> 결제에 실패하면 추가 안내도 부탁드립니다.</span></p>
+                <p class="mline"><span class="mline__gut"></span><span class="mline__text" data-c="demo.ui.s11.mail.lines.3.text">VIP 구분 기준과 발송 시점, 최종 문구는 운영팀에서 검토 중입니다.</span></p>
+              </div>
+            </div>
+            <div class="pcard pcard--doc s11__list">
+              <div class="phead phead--inline"><p class="p-title" data-c="demo.ui.s11.list.title">요청 목록</p><p class="p-sub" data-c="demo.ui.s11.list.meta">3 · 판단 필요 2 · AI가 메일에서 나눔</p></div>
+              <div class="prow prow--line" data-pair="r1"><span class="chip" data-c="demo.ui.common.items.0.no">R-1</span><p class="prow__title" data-c="demo.ui.common.items.0.title">문구 수정</p><span class="badge badge--neutral" data-badge="demo.ui.s11.list.badges.0">검토함</span></div>
+              <div class="prow prow--line prow--focus" data-pair="r2"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--orange" data-badge="demo.ui.s11.list.badges.1">판단 필요</span></div>
+              <div class="prow prow--line prow--focus" data-pair="r3"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span><p class="prow__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</p><span class="badge badge--orange" data-badge="demo.ui.s11.list.badges.2">판단 필요</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 12 · #clarify · S03 R-2 근거 → S04 R-3 집계 기준 (Figma 119:9195 JS 수정본 · 집중형 카드). 8단계 중 s03·s04 ===== -->
+    <section class="sec stepsec" id="clarify" data-section="12" data-theme="light" aria-labelledby="s12-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">12</span><span data-c="sec.12.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s12-t" data-c="sec.12.title">AI가 요청에서 확인해야 할 조건을 짚어줍니다.</h2>
+        <p class="sec__body" data-c="sec.12.body">발주사의 요청을 계약서와 명세서에 대조하고, 문서만으로 판단하기 어려운 부분은 확인 질문으로 제안합니다.</p>
+        </div>
+        <ol class="steps steps--focus" data-steps>
+          <li class="step" data-step data-state="s03" id="clarify-r2">
+            <div class="step__side">
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__text"><p class="step__label" data-c="demo.ui.s12.ask.label">요청 2. 계약 근거 확인</p><h3 class="step__title" data-c="demo.ui.s12.ask.title">VIP 문자도 기존 계약에 있나요?</h3></div>
+            </div>
+            <div class="pcard fcard step__card">
+              <p class="fcard__meta"><span data-c="demo.ui.common.project" data-part="who">CR-042</span> <span data-c="demo.ui.common.project" data-part="said">결제 운영 프로젝트</span></p>
+              <div class="fcard__group">
+                <div class="prow prow--bare"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--orange" data-badge="demo.ui.s12.ask.badge">판단 필요</span></div>
+                <div class="ask rv" style="--i:1"><span class="chip chip--pm" data-c="demo.ui.common.pm">PM</span><p class="ask__bubble" data-c="demo.ui.s12.ask.question">VIP 문자도 기존 계약에 있나요?</p></div>
+              </div>
+              <div class="ai-box rv" style="--i:2">
+                <p class="ai-box__who"><span class="chip chip--blue" data-c="demo.ui.common.ai">AI</span><span class="ai-box__tag" data-c="demo.ui.s12.ask.aiTag">계약 근거 · 문서에서 확인되지 않음</span></p>
+                <p class="p-text" data-c="demo.ui.s12.ask.answer">VIP 별도 발송 조건은 해당 문서에서 확인되지 않습니다.</p>
+              </div>
+              <div class="fcard__group">
+                <div class="srcpane rv" style="--i:3">
+                  <div class="fhead"><p class="fhead__title"><span class="fhead__main" data-c="demo.ui.s12.ask.sourceHead" data-part="who">출처</span> <span class="fhead__sub" data-c="demo.ui.s12.ask.sourceHead" data-part="said">PM 조회</span></p><button class="link-btn src-toggle" type="button" aria-expanded="true" aria-controls="src-12" data-open-label="demo.ui.s12.ask.sourceOpen" data-close-label="demo.ui.s12.ask.sourceClose" data-c="demo.ui.s12.ask.sourceClose">출처 접기</button></div>
+                  <div class="quote" id="src-12">
+                    <div><p class="quote__doc" data-c="demo.ui.s12.ask.sourceDoc">기능명세서 v1.0 · 14쪽</p><p class="quote__text" data-c="demo.ui.s12.ask.sourceQuote">전체 회원 공통 안내 문구 1종</p></div>
+                    <span class="badge badge--green" data-badge="demo.ui.s12.ask.sourceBadge">문서에 있음</span>
+                  </div>
+                </div>
+                <div class="fcard__sub">
+                  <div class="fhead"><p class="fhead__title"><span class="fhead__main" data-c="demo.ui.s12.ask.suggestHead" data-part="who">AI 제안 질문</span> <span class="fhead__sub" data-c="demo.ui.s12.ask.suggestHead" data-part="said">발주사에 확인해야 할 내용</span></p><p class="fhead__by" data-c="demo.ui.s12.ask.suggestBy">PM이 선택</p></div>
+                  <div class="fcard__picks">
+                  <p class="pick rv rv--pop" style="--i:4"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span class="pick__text" data-c="demo.ui.s12.ask.suggestions.0">VIP 대상 명단을 운영팀에서 제공할 수 있는지</span></p>
+                  </div>
+                </div>
+              </div>
+              <p class="fcard__next"><a class="link" href="#clarify-r3"><span data-c="demo.ui.s12.ask.next" data-part="who">다음</span> <span class="fcard__next-sub" data-c="demo.ui.s12.ask.next" data-part="said">R-3 집계 기준</span></a></p>
+            </div>
+          </li>
+          <li class="step" data-step data-state="s04" id="clarify-r3">
+            <div class="step__side">
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__text"><p class="step__label" data-c="demo.ui.s12.unknown.label">요청 3. 집계 기준 확인</p><h3 class="step__title" data-c="demo.ui.s12.unknown.title">두 번은 언제부터 셀까요?</h3></div>
+            </div>
+            <div class="pcard fcard step__card">
+              <p class="fcard__meta"><span data-c="demo.ui.common.project" data-part="who">CR-042</span> <span data-c="demo.ui.common.project" data-part="said">결제 운영 프로젝트</span></p>
+              <div class="fcard__group">
+                <div class="prow prow--bare"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span><p class="prow__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</p><span class="badge badge--orange" data-badge="demo.ui.s12.unknown.badge">판단 필요</span></div>
+                <div class="example rv" style="--i:1">
+                  <p class="p-label" data-c="demo.ui.s12.unknown.exampleLabel">예시 · 회원이 한 번 결제한 경우</p>
+                  <p class="example__flow"><span class="flowchip rv" style="--i:2"><span data-c="demo.ui.s12.unknown.events.0">직접 결제 1회 · 실패</span></span><span class="flowpair"><span class="flowchip__arrow" aria-hidden="true">→</span><span class="flowchip rv" style="--i:3"><span data-c="demo.ui.s12.unknown.events.1">자동 재시도 1회 · 실패</span></span></span><span class="flowpair"><span class="flowchip__arrow" aria-hidden="true">→</span><span class="flowchip flowchip--result rv rv--pop" style="--i:4"><span data-c="demo.ui.s12.unknown.result">두 번으로 셀 수 있음</span></span></span></p>
+                </div>
+              </div>
+              <div class="ai-box rv" style="--i:5">
+                <p class="ai-box__who"><span class="chip chip--blue" data-c="demo.ui.common.ai">AI</span><span class="ai-box__tag" data-c="demo.ui.s12.unknown.aiTag">확인할 수 없음</span></p>
+                <p class="p-text" data-c="demo.ui.s12.unknown.answer" data-split="sentence">집계 기간을 확인할 수 없습니다.<br>자동 재시도를 포함하는지도 정해지지 않았습니다.</p>
+              </div>
+              <div class="fcard__sub">
+                <div class="fhead"><p class="fhead__title"><span class="fhead__main" data-c="demo.ui.s12.unknown.suggestHead" data-part="who">AI 제안 질문</span> <span class="fhead__sub" data-c="demo.ui.s12.unknown.suggestHead" data-part="said">발주사에 확인해야 할 내용</span></p><p class="fhead__by" data-c="demo.ui.s12.unknown.suggestBy">PM이 선택</p></div>
+                <div class="fcard__picks">
+                  <p class="pick rv rv--pop" style="--i:6"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span class="pick__text" data-c="demo.ui.s12.unknown.suggestions.0">실패 횟수를 세는 기간</span></p>
+                  <p class="pick rv rv--pop" style="--i:7"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span class="pick__text" data-c="demo.ui.s12.unknown.suggestions.1">자동 재시도를 실패 횟수에 포함할지</span></p>
+                </div>
+              </div>
+              <div class="row-act"><p class="p-note" data-c="demo.ui.s12.unknown.foot">고른 항목은 PM이 질문으로 다듬습니다</p><span class="btn btn--sub" data-c="demo.ui.s12.unknown.button">확인 메일 쓰기</span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 13 · #reply · S05 발송 → S06 답변·결정 (Figma 133:655 · 집중형 카드). 8단계 중 s05a·s05b·s06a·s06b ===== -->
+    <section class="sec stepsec" id="reply" data-section="13" data-theme="light" aria-labelledby="s13-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">13</span><span data-c="sec.13.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s13-t" data-c="sec.13.title">발주사의 답변을 바탕으로 PM이 대응을 결정합니다.</h2>
+        <p class="sec__body" data-c="sec.13.body">PM은 세 가지 확인 항목을 두 문장으로 정리해 견적 없이 먼저 발주사에 묻습니다.</p>
+        </div>
+        <ol class="steps steps--focus" data-steps>
+          <li class="step" data-step data-state="s05a">
+            <div class="step__side">
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__text"><p class="step__label" data-c="demo.ui.s13.compose.label">1 · PM 발송</p><h3 class="step__title" data-c="demo.ui.s13.compose.title">발주사에 확인 질문을 보냅니다.</h3></div>
+            </div>
+            <div class="pcard fcard step__card">
+              <p class="fcard__meta"><span data-c="demo.ui.common.project" data-part="who">CR-042</span> <span data-c="demo.ui.common.project" data-part="said">결제 운영 프로젝트</span></p>
+              <div class="fcard__group">
+                <div class="fcard__headrow"><p class="p-title" data-c="demo.ui.s13.compose.head">PM이 보내는 확인 메일</p><span class="badge badge--neutral" data-badge="demo.ui.s13.compose.badge">견적서 첨부 없음</span></div>
+                <div class="fcard__fields">
+                  <p class="field"><span class="field__label" data-c="demo.ui.common.toLabel">받는 사람</span><span class="field__value" data-c="demo.ui.common.to">발주사 운영 담당</span></p>
+                  <p class="field"><span class="field__label" data-c="demo.ui.common.attachLabel">첨부</span><span class="field__value" data-c="demo.ui.s13.compose.attach">없음</span></p>
+                  <div class="mailbody">
+                    <p class="qline rv" style="--i:1"><span class="chip chip--id" data-c="demo.ui.common.items.2.no">R-3</span><span class="p-text" data-c="demo.ui.s13.compose.body.0.text">실패 횟수는 한 결제 주기 안에서만 세고<br>자동 재시도는 제외할까요?</span></p>
+                    <p class="qline rv" style="--i:2"><span class="chip chip--id" data-c="demo.ui.common.items.1.no">R-2</span><span class="p-text" data-c="demo.ui.s13.compose.body.1.text">VIP 대상 명단은 운영팀에서 주실 수 있을까요?</span></p>
+                  </div>
+                </div>
+              </div>
+              <div class="by-row" data-step data-state="s05b">
+                <p class="by"><span class="chip chip--pm" data-c="demo.ui.common.pm">PM</span><span data-c="demo.ui.s13.compose.sentBy">PM이 질문과 수신자, 첨부 없음을 확인한 뒤 직접 보냄</span></p>
+                <span class="badge rv rv--pop badge--neutral" data-badge="demo.ui.s13.compose.status">답변 대기</span>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step data-state="s06a">
+            <div class="step__side">
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__text"><p class="step__label" data-c="demo.ui.s13.reply.label">2 · 발주사 답변</p><h3 class="step__title" data-c="demo.ui.s13.reply.title">명단은 발주사가 제공합니다</h3></div>
+            </div>
+            <div class="pcard fcard step__card">
+              <p class="fcard__meta"><span data-c="demo.ui.common.project" data-part="who">CR-042</span> <span data-c="demo.ui.common.project" data-part="said">결제 운영 프로젝트</span></p>
+              <div class="fcard__group">
+                <div class="fcard__headrow"><p class="p-title" data-c="demo.ui.s13.reply.head">발주사 답변 · 재구성</p><span class="badge rv rv--pop badge--green" data-badge="demo.ui.s13.reply.badge">답변 저장됨</span></div>
+                <div class="gray-box rv" style="--i:1"><p class="p-label" data-c="demo.ui.s13.reply.from">발주사 운영 담당</p><p class="p-text" data-c="demo.ui.s13.reply.text">명단은 저희가 드릴게요. 한 결제 주기 안에서만 세고<br>자동 재시도는 제외해 주세요.</p></div>
+              </div>
+              <div class="fcard__sub">
+                <p class="fhead__main fcard__subtitle" data-c="demo.ui.s13.reply.factsTitle">답변으로 정해진 조건</p>
+                <div class="fcard__facts">
+                  <div class="fact rv" style="--i:2"><span class="chip chip--id" data-c="demo.ui.common.items.1.no">R-2</span><div class="fact__text"><p class="p-text" data-c="demo.ui.s13.reply.facts.0.text">VIP 대상 명단 · 발주사가 제공</p><p class="p-sub" data-c="demo.ui.s13.reply.facts.0.sub">VIP 선정 기준, 발송 시점, 최종 문구는 아직 정해지지 않았습니다.</p></div></div>
+                  <div class="fact rv" style="--i:3"><span class="chip chip--id" data-c="demo.ui.common.items.2.no">R-3</span><div class="fact__text"><p class="p-text" data-c="demo.ui.s13.reply.facts.1.text">한 결제 주기 안의 직접 결제 실패만 셈 · 자동 재시도 제외</p></div></div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step data-state="s06b">
+            <div class="step__side">
+              <span class="step__dot" aria-hidden="true"></span>
+              <div class="step__text"><p class="step__label" data-c="demo.ui.s13.decide.label">3 · PM 결정</p><h3 class="step__title" data-c="demo.ui.s13.decide.title">VIP 문자는 이번만 지원합니다</h3></div>
+            </div>
+            <div class="pcard fcard step__card">
+              <p class="fcard__meta"><span data-c="demo.ui.common.project" data-part="who">CR-042</span> <span data-c="demo.ui.common.project" data-part="said">결제 운영 프로젝트</span></p>
+              <div class="fcard__group">
+                <div class="fcard__headrow"><p class="p-title" data-c="demo.ui.s13.decide.head">PM 결정</p><p class="fhead__by" data-c="demo.ui.s13.decide.meta">답변을 받은 뒤 · 이유와 함께 기록</p></div>
+                <div class="decide decide--green rv" style="--i:1">
+                  <div class="prow prow--bare"><span class="chip chip--id" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--green" data-badge="demo.ui.s13.decide.r2Badge">이번만 무상 지원 · 선택</span></div>
+                  <p class="p-label" data-c="demo.ui.s13.decide.reasonLabel">이유</p>
+                  <p class="p-text" data-c="demo.ui.s13.decide.r2Reason">발주사가 명단을 주면 기존 방식으로 문자 한 종류를 보낼 수 있어 이번만 무상 지원합니다.</p>
+                  <div class="row-act"><p class="by"><span class="chip chip--pm" data-c="demo.ui.common.pm">PM</span><span data-c="demo.ui.s13.decide.by">PM이 선택하고 이유를 적음 · 확정 전</span></p><span class="btn-wrap"><span class="btn" data-c="demo.ui.s13.decide.confirm">확정</span><span class="ptr" data-asset="pointer" aria-hidden="true"><img src="assets/img/icon/pointer.svg" alt=""></span></span></div>
+                </div>
+                <div class="decide rv" style="--i:2">
+                  <div class="prow prow--bare"><span class="chip chip--id" data-c="demo.ui.common.items.2.no">R-3</span><p class="prow__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</p><span class="badge badge--blue" data-badge="demo.ui.s13.decide.r3Badge">추가 비용 협의</span></div>
+                  <p class="p-note" data-c="demo.ui.s13.decide.r3Reason">별도 개발과 검수가 필요해 산정으로 넘깁니다.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 14 · #estimate · S07 산정 v2 · R-3 상세 연결선 (Figma 95:504). 8단계 중 s07a·s07b ===== -->
+    <section class="sec s14sec" id="estimate" data-section="14" data-theme="dark" aria-labelledby="s14-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">14</span><span data-c="sec.14.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s14-t" data-c="sec.14.title">추가로 필요한 작업만 견적에 반영합니다.</h2>
+        <p class="sec__body" data-c="sec.14.body">Ziper는 연속 실패 알림 기능의 개발과 검수에 필요한 시간을 17시간으로 추산합니다.</p>
+        </div>
+        <div class="s14" data-step data-state="s07a">
+          <div class="pcard pcard--dark s14__list">
+            <div class="phead phead--inline"><p class="p-title" data-c="demo.ui.s14.list.title">요청 목록</p><p class="p-sub" data-c="demo.ui.s14.list.meta">3 · PM 결정 완료 · 견적 포함 1</p></div>
+              <div class="lrow">
+                <div class="prow prow--bare"><span class="chip" data-c="demo.ui.common.items.0.no">R-1</span><p class="prow__title" data-c="demo.ui.common.items.0.title">문구 수정</p><span class="badge badge--neutral" data-badge="demo.ui.s14.list.badges.0">기존 범위</span></div>
+                <p class="lrow__why"><span class="lrow__label" data-c="demo.ui.s14.list.decisionLabel">PM 결정</span><span data-c="demo.ui.s14.list.reasons.0">기존 계약에 포함</span></p>
+              </div>
+              <div class="lrow">
+                <div class="prow prow--bare"><span class="chip" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p><span class="badge badge--green" data-badge="demo.ui.s14.list.badges.1">이번만 지원</span></div>
+                <p class="lrow__why"><span class="lrow__label" data-c="demo.ui.s14.list.decisionLabel">PM 결정</span><span data-c="demo.ui.s14.list.reasons.1">발주사 명단 제공으로 이번만 무상 지원</span></p>
+              </div>
+              <div class="lrow lrow--focus" data-r3>
+                <div class="prow prow--bare"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span><p class="prow__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</p><span class="badge badge--blue" data-badge="demo.ui.s14.list.badges.2">추가 비용 협의</span></div>
+                <p class="lrow__why"><span class="lrow__label" data-c="demo.ui.s14.list.decisionLabel">PM 결정</span><span data-c="demo.ui.s14.list.reasons.2">별도 개발과 검수 필요</span></p>
+              </div>
+          </div>
+          <div class="pcard pcard--dark s14__detail" data-step data-state="s07b" data-line="0.42">
+            <span class="s14__link rv rv--draw" aria-hidden="true"></span>
+            <div class="s14__top"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span><p class="p-strong2" data-c="demo.ui.s14.quote.version">산정 v2</p><span class="badge badge--neutral" data-badge="demo.ui.s14.quote.badge">단가 등록 전</span></div>
+            <div class="s14__work">
+              <p class="p-feature" data-c="demo.ui.s14.quote.work">연속 실패 알림 개발·검수</p>
+              <p class="est"><span class="est__label" data-c="demo.ui.s14.quote.estLabel">예상</span><span class="est__value" data-c="demo.ui.s14.quote.hours">17시간</span></p>
+              <p class="p-sub" data-c="demo.ui.s14.quote.note">예상 시간입니다 · 무상 지원 9건 38시간과 합산하지 않습니다</p>
+            </div>
+            <div class="sect"><p class="p-label" data-c="demo.ui.s14.quote.condLabel">조건</p><p class="p-text" data-c="demo.ui.s14.quote.cond">한 결제 주기 내 직접 결제 2회 연속 실패 시 문자 발송 · 자동 재시도 제외</p></div>
+            <div class="sect"><p class="p-label" data-c="demo.ui.s14.quote.assumeLabel">산정 가정</p><p class="inline"><span class="p-text" data-c="demo.ui.s14.quote.assume">기존 발송 이력 화면 사용</span><span class="badge badge--orange" data-badge="demo.ui.s14.quote.assumeBadge">발주사 확인 전</span></p></div>
+            <div class="sect"><p class="p-label" data-c="demo.ui.s14.quote.amountLabel">금액</p><div class="amount"><p class="p-feature" data-c="demo.ui.s14.quote.amount">미산정</p><span class="badge badge--orange" data-badge="demo.ui.s14.quote.amountBadge">단가 없음</span><p class="amount__next"><span class="p-note" data-c="demo.ui.s14.quote.amountNext">단가 등록 후 견적 v2</span><span class="btn btn--sub" data-c="demo.ui.s14.quote.register">단가 등록</span></p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 15 · #revision · S08 저장·분석 반영 전 → S09 산정 v3: 예상 17시간은 그대로, 산정 가정이 확정 조건으로 (Figma 102:504) ===== -->
+    <section class="sec s15sec" id="revision" data-section="15" data-theme="light" aria-labelledby="s15-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">15</span><span data-c="sec.15.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s15-t" data-c="sec.15.title">조건이 달라지면 견적을 다시 검토합니다.</h2>
+        <p class="sec__body" data-c="sec.15.body">예상 시간은 그대로지만 발주사와 확인한 조건이 견적에서 한 줄 빠져 있었습니다.</p>
+        </div>
+        <div class="s15">
+          <div class="pcard band">
+            <div class="band__main">
+              <p class="p-meta" data-c="demo.ui.common.project">CR-042 · 결제 운영 프로젝트</p>
+              <p class="inline"><span class="p-title" data-c="demo.ui.s15.band.head">발주사 추가 회신 · 재구성</span><span class="p-sub" data-c="demo.ui.s15.band.from">발주사 운영 담당</span></p>
+              <p class="p-text" data-c="demo.ui.s15.band.text">별도 화면은 필요 없습니다. 기존 발송 이력에서 확인할 수 있으면 됩니다.</p>
+            </div>
+            <div class="band__side">
+              <p class="inline band__states"><span class="badge badge--green" data-badge="demo.ui.s15.band.states.0">답변 저장됨</span><span class="badge badge--orange" data-badge="demo.ui.s15.band.states.1">분석 반영 전</span></p>
+              <p class="inline"><span class="p-sub2" data-c="demo.ui.s15.band.quoteState">견적 v2 · 발주사 전달 전</span><span class="btn-wrap"><span class="btn btn--sub" data-c="demo.ui.s15.band.reanalyze">다시 분석</span><span class="ptr" data-asset="pointer" aria-hidden="true"><img src="assets/img/icon/pointer.svg" alt=""></span></span></p>
+            </div>
+          </div>
+          <div class="s15__pair">
+            <div class="pcard pcard--doc vcard">
+              <div class="vcard__head"><span class="badge badge--neutral" data-badge="demo.ui.s15.before.tag">변경 전</span><p class="p-title" data-c="demo.ui.s15.before.head">산정 v2 · 견적 v2</p></div>
+              <div class="vsect"><p class="p-strong2" data-c="demo.ui.s15.work">R-3 · 연속 실패 알림 개발·검수</p><p class="est"><span class="est__label" data-c="demo.ui.s15.estLabel">예상</span><span class="est__value" data-c="demo.ui.s15.hours">17시간</span></p></div>
+              <div class="vsect"><p class="p-label" data-c="demo.ui.s15.before.assumeLabel">산정 가정</p><p class="inline"><span class="p-text" data-c="demo.ui.s15.assume">기존 발송 이력 화면 사용</span><span class="badge badge--orange" data-badge="demo.ui.s15.before.assumeBadge">가정 · 발주사 확인 전</span></p></div>
+              <div class="vsect vsect--list"><p class="p-label" data-c="demo.ui.s15.before.includeLabel">견적 v2 · 포함 조건</p>
+                <p class="incl"><span class="p-text" data-c="demo.ui.s15.includes.0">한 결제 주기 내 직접 결제 2회 연속 실패 시 문자 발송</span></p>
+                <p class="incl"><span class="p-text" data-c="demo.ui.s15.includes.1">자동 재시도는 실패 횟수에서 제외</span></p>
+              </div>
+              <p class="vcard__foot p-sub2" data-c="demo.ui.s15.before.status">산정 v2를 참조한 견적 · 발주사 전달 전</p>
+            </div>
+            <div class="pcard pcard--doc pcard--focus vcard s15__after" data-step data-line="0.55">
+              <div class="vcard__head"><span class="badge badge--blue" data-badge="demo.ui.s15.after.tag">변경 후</span><p class="p-title" data-c="demo.ui.s15.after.head">산정 v3 · 견적 v2 PM 수정</p></div>
+              <div class="vsect"><p class="p-strong2" data-c="demo.ui.s15.work">R-3 · 연속 실패 알림 개발·검수</p><p class="est"><span class="est__label" data-c="demo.ui.s15.estLabel">예상</span><span class="est__value" data-c="demo.ui.s15.hours">17시간</span><span class="badge swap-in badge--neutral" data-badge="demo.ui.s15.after.hoursBadge">변경 없음</span></p></div>
+              <div class="vsect">
+                <p class="swap"><span class="p-label swap__from" data-c="demo.ui.s15.before.assumeLabel" aria-hidden="true">산정 가정</span><span class="p-label swap__to" data-c="demo.ui.s15.after.confirmLabel">확정 조건</span></p>
+                <p class="inline"><span class="p-text" data-c="demo.ui.s15.assume">기존 발송 이력 화면 사용</span><span class="swap"><span class="badge swap__from badge--orange" data-badge="demo.ui.s15.before.assumeBadge" aria-hidden="true">가정 · 발주사 확인 전</span><span class="badge swap__to badge--green" data-badge="demo.ui.s15.after.confirmBadge">확정 · 발주사 회신과 팀 확인</span></span></p>
+              </div>
+              <div class="vsect vsect--list"><p class="p-label" data-c="demo.ui.s15.after.includeLabel">견적 v2 · 포함 조건 · PM 수정</p>
+                <p class="incl"><span class="p-text" data-c="demo.ui.s15.includes.0">한 결제 주기 내 직접 결제 2회 연속 실패 시 문자 발송</span></p>
+                <p class="incl"><span class="p-text" data-c="demo.ui.s15.includes.1">자동 재시도는 실패 횟수에서 제외</span></p>
+                <p class="added swap-in swap-in--late"><span class="chip chip--blue" data-c="demo.ui.s15.after.addedTag">PM 추가</span><span class="p-text" data-c="demo.ui.s15.after.added">발송 결과는 기존 발송 이력 화면에서 확인합니다.</span><span class="caret" aria-hidden="true"></span></p>
+              </div>
+              <div class="vcard__foot vcard__foot--act"><p class="p-sub2" data-c="demo.ui.s15.after.note">PM이 산정 v3과 견적 문장을 대조해 직접 추가 · 금액 표시 생략</p><span class="btn" data-c="demo.ui.s15.after.button">승인 요청</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 16 · #agreement · S10 회신 → S11 일정 분리(03과 같은 그래픽) → 단계표 → S12 기록 36→38시간 (Figma 103:512) ===== -->
+    <section class="sec s16sec" id="agreement" data-section="16" data-theme="light" aria-labelledby="s16-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">16</span><span data-c="sec.16.label">핵심 기능</span></p>
+        <h2 class="sec__title" id="s16-t" data-c="sec.16.title">합의한 내용과 실제 투입 시간을 함께 남깁니다.</h2>
+        <p class="sec__body" data-c="sec.16.body">다른 프로젝트의 검수 일정은 그대로 지키고, 이번에 무상으로 지원한 문자 발송 2시간도 기록합니다.</p>
+        </div>
+        <div class="s16">
+          <div class="s16__top">
+            <div class="pcard pcard--doc s16__reply">
+              <p class="p-meta" data-c="demo.ui.common.project">CR-042 · 결제 운영 프로젝트</p>
+              <div class="row-head"><p class="p-title" data-c="demo.ui.s16.reply.head">PM이 보내는 회신</p><span class="badge badge--blue" data-badge="demo.ui.s16.reply.badge">승인된 견적 첨부</span></div>
+              <p class="field"><span class="field__label" data-c="demo.ui.common.toLabel">받는 사람</span><span class="field__value" data-c="demo.ui.common.to">발주사 운영 담당</span></p>
+              <p class="field"><span class="field__label" data-c="demo.ui.common.attachLabel">첨부</span><span class="badge badge--neutral" data-badge="demo.ui.s16.reply.attachBadge">견적 v2 · 승인됨</span></p>
+              <div class="mailbody"><p class="p-text" data-c="demo.ui.s16.reply.text">안내 문구는 이번 출시에 수정하겠습니다. VIP 문자는 명단과 최종 문구를 받아 발송 시점을 정한 뒤 이번에 한 종류만 무상으로 보내겠습니다. 연속 실패 알림은 첨부한 견적대로 다음 검수에 반영해도 될까요?</p></div>
+              <p class="by"><span class="chip" data-c="demo.ui.common.pm">PM</span><span data-c="demo.ui.s16.reply.by">PM이 견적과 첨부를 확인한 뒤 직접 보냄</span></p>
+            </div>
+            <div class="pcard pcard--doc s16__sched">
+              <p class="p-meta" data-c="demo.ui.s16.schedule.meta">업무 현황 · 검수 일정</p>
+              <p class="p-title" data-c="demo.ui.s16.schedule.head">두 프로젝트의 검수가 겹치지 않습니다</p>
+              <div class="lanes lanes--card" data-step data-line="0.62">
+                <p class="lanes__overlap lanes__overlap--before" style="--from:42;--to:70" aria-hidden="true"></p>
+                <p class="lanes__cols"><span class="lanes__col" style="--from:0;--to:71" data-c="demo.ui.s16.schedule.cols.0">이번 출시</span><span class="lanes__col" style="--from:71;--to:100" data-c="demo.ui.s16.schedule.cols.1">다음 검수</span></p>
+                <div class="lane">
+                  <div class="lane__label"><p class="lane__name" data-c="demo.ui.s16.schedule.rows.0.name">다른 프로젝트</p><span class="badge badge--green" data-badge="demo.ui.s16.schedule.rows.0.badge">예정대로</span></div>
+                  <div class="lane__track"><span class="bar bar--fixed" style="--from:12;--to:70"><span data-c="demo.ui.s16.schedule.rows.0.bars.0">출시 검수</span></span></div>
+                </div>
+                <div class="lane">
+                  <div class="lane__label"><p class="lane__name" data-c="demo.ui.s16.schedule.rows.1.name">결제 운영</p><span class="badge badge--blue" data-badge="demo.ui.s16.schedule.rows.1.badge">합의</span></div>
+                  <div class="lane__track"><span class="bar bar--agree bar--now" style="--from:12;--to:40"><span data-c="demo.ui.s16.schedule.rows.1.bars.0">R-1 · R-2</span></span><span class="bar bar--agree bar--next" style="--from:72;--to:100"><span data-c="demo.ui.s16.schedule.rows.1.bars.1">R-3</span></span></div>
+                </div>
+                <p class="lanes__axis"><span data-c="demo.ui.s16.schedule.axis">시간 →</span></p>
+              </div>
+              <ul class="sched-legend">
+                <li><span class="sched-legend__when" data-c="demo.ui.s16.schedule.legend.0.when">이번 출시</span><span class="sched-legend__text" data-c="demo.ui.s16.schedule.legend.0.text">R-1 문구 수정 · R-2 VIP 문자</span></li>
+                <li><span class="sched-legend__when" data-c="demo.ui.s16.schedule.legend.1.when">다음 검수</span><span class="sched-legend__text" data-c="demo.ui.s16.schedule.legend.1.text">R-3 연속 실패 알림</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="s16__stages" data-step data-line="0.6">
+            <div class="pcard pcard--doc stages">
+              <div class="stages__cell stages__cell--head"><span class="p-strong2" data-c="demo.ui.s16.table.heads.0">요청</span></div>
+              <div class="stages__cell stages__cell--head col-in" style="--i:0"><span class="p-strong2" data-c="demo.ui.s16.table.heads.1">합의</span></div>
+              <div class="stages__cell stages__cell--head col-in" style="--i:1"><span class="p-strong2" data-c="demo.ui.s16.table.heads.2">이행</span></div>
+              <div class="stages__cell stages__cell--head col-in" style="--i:2"><span class="p-strong2" data-c="demo.ui.s16.table.heads.3">청구</span></div>
+              <div class="stages__cell stages__cell--item"><span class="chip chip--blue" data-c="demo.ui.common.items.0.no">R-1</span><p class="prow__title" data-c="demo.ui.common.items.0.title">문구 수정</p></div>
+              <div class="stages__cell col-in" style="--i:0"><p class="p-text" data-c="demo.ui.s16.table.rows.0.0.text">기존 계약 범위로 진행</p><span class="badge badge--neutral" data-badge="demo.ui.s16.table.rows.0.0.badge">기존 범위</span></div>
+              <div class="stages__cell col-in" style="--i:1"><p class="p-text" data-c="demo.ui.s16.table.rows.0.1.text">이번 출시에 반영</p></div>
+              <div class="stages__cell col-in" style="--i:2"><p class="p-text" data-c="demo.ui.s16.table.rows.0.2.text">추가 청구 없음</p><span class="badge badge--neutral" data-badge="demo.ui.s16.table.rows.0.2.badge">기존 계약</span></div>
+              <div class="stages__cell stages__cell--item"><span class="chip chip--blue" data-c="demo.ui.common.items.1.no">R-2</span><p class="prow__title" data-c="demo.ui.common.items.1.title">VIP 문자</p></div>
+              <div class="stages__cell col-in" style="--i:0"><p class="p-text" data-c="demo.ui.s16.table.rows.1.0.text">명단 수령 전 회신 · 이번만 무상 지원</p><span class="badge badge--green" data-badge="demo.ui.s16.table.rows.1.0.badge">이번만 지원</span></div>
+              <div class="stages__cell col-in" style="--i:1"><p class="p-text" data-c="demo.ui.s16.table.rows.1.1.text">명단 수령 후 문자 1종 발송 · 실제 2시간</p></div>
+              <div class="stages__cell col-in" style="--i:2"><p class="p-text" data-c="demo.ui.s16.table.rows.1.2.text">청구하지 않음 · 무상 지원 기록에 남김</p><span class="badge badge--green" data-badge="demo.ui.s16.table.rows.1.2.badge">기록 2시간</span></div>
+              <div class="stages__cell stages__cell--item"><span class="chip chip--blue" data-c="demo.ui.common.items.2.no">R-3</span><p class="prow__title" data-c="demo.ui.common.items.2.title">연속 실패 알림</p></div>
+              <div class="stages__cell col-in" style="--i:0"><p class="p-text" data-c="demo.ui.s16.table.rows.2.0.text">다음 검수 · 별도 견적 승인</p><span class="badge badge--blue" data-badge="demo.ui.s16.table.rows.2.0.badge">별도 견적</span></div>
+              <div class="stages__cell col-in" style="--i:1"><p class="p-text" data-c="demo.ui.s16.table.rows.2.1.text">다음 검수를 마친 뒤 반영</p></div>
+              <div class="stages__cell col-in" style="--i:2"><p class="p-text" data-c="demo.ui.s16.table.rows.2.2.text">R-3만 청구</p><span class="badge badge--orange" data-badge="demo.ui.s16.table.rows.2.2.badge">외부 청구 완료 · 입금 대기</span></div>
+            </div>
+            <p class="s16__note" data-c="demo.ui.s16.table.note">검수 후 연속 실패 알림의 청구 상태를 확인하고, VIP 문자에 사용한 두 시간은 무상 지원 기록에 남겼습니다.</p>
+          </div>
+          <div class="s16__log" data-step data-line="0.55">
+            <div class="pcard pcard--doc log">
+              <div class="log__head"><p class="p-title" data-c="demo.ui.s16.log.head">무상 지원 기록</p><p class="p-sub" data-c="demo.ui.s16.log.meta">이번 계약 기간</p></div>
+              <ol class="log__rows">
+              <li class="log__row" data-id="1"><span class="log__no" data-c="demo.supportLog.0.id">1</span><span class="log__work" data-c="demo.supportLog.0.work">연동 설정 안내</span><span class="log__reason" data-c="demo.supportLog.0.reason">첫 연동 지원</span><span class="log__hours" data-c="demo.supportLog.0.hours" data-suffix="시간">1.5시간</span></li>
+              <li class="log__row" data-id="2"><span class="log__no" data-c="demo.supportLog.1.id">2</span><span class="log__work" data-c="demo.supportLog.1.work">긴급 오류 원인 분석</span><span class="log__reason" data-c="demo.supportLog.1.reason">초기 원인만 확인</span><span class="log__hours" data-c="demo.supportLog.1.hours" data-suffix="시간">2.5시간</span></li>
+              <li class="log__row" data-id="3"><span class="log__no" data-c="demo.supportLog.2.id">3</span><span class="log__work" data-c="demo.supportLog.2.work">정산 자료 추출 1차</span><span class="log__reason" data-c="demo.supportLog.2.reason">정해진 양식 한 번</span><span class="log__hours" data-c="demo.supportLog.2.hours" data-suffix="시간">6시간</span></li>
+              <li class="log__row" data-id="4"><span class="log__no" data-c="demo.supportLog.3.id">4</span><span class="log__work" data-c="demo.supportLog.3.work">환불 메일 문구 교체</span><span class="log__reason" data-c="demo.supportLog.3.reason">추가 문구 한 종류</span><span class="log__hours" data-c="demo.supportLog.3.hours" data-suffix="시간">2시간</span></li>
+              <li class="log__row" data-id="5"><span class="log__no" data-c="demo.supportLog.4.id">5</span><span class="log__work" data-c="demo.supportLog.4.work">결제 재시도 기준 검토</span><span class="log__reason" data-c="demo.supportLog.4.reason">운영팀 설명 자료만</span><span class="log__hours" data-c="demo.supportLog.4.hours" data-suffix="시간">3시간</span></li>
+              <li class="log__row" data-id="6"><span class="log__no" data-c="demo.supportLog.5.id">6</span><span class="log__work" data-c="demo.supportLog.5.work">정산 자료 추출 2차</span><span class="log__reason" data-c="demo.supportLog.5.reason">같은 양식 재요청</span><span class="log__hours" data-c="demo.supportLog.5.hours" data-suffix="시간">6시간</span></li>
+              <li class="log__row" data-id="7"><span class="log__no" data-c="demo.supportLog.6.id">7</span><span class="log__work" data-c="demo.supportLog.6.work">쿠폰 오류 재현 지원</span><span class="log__reason" data-c="demo.supportLog.6.reason">외부 연동 조건 재현까지</span><span class="log__hours" data-c="demo.supportLog.6.hours" data-suffix="시간">9시간</span></li>
+              <li class="log__row" data-id="8"><span class="log__no" data-c="demo.supportLog.7.id">8</span><span class="log__work" data-c="demo.supportLog.7.work">정산 자료 추출 3차</span><span class="log__reason" data-c="demo.supportLog.7.reason">세 번째 동일 양식 요청</span><span class="log__hours" data-c="demo.supportLog.7.hours" data-suffix="시간">6시간</span></li>
+              <li class="log__row log__row--added" data-id="9"><span class="log__no" data-c="demo.supportLog.8.id">9</span><span class="log__work" data-c="demo.supportLog.8.work">CR-042 R-2 VIP 문자</span><span class="log__reason" data-c="demo.supportLog.8.reason">발주사 명단 제공, 문구 한 종류</span><span class="badge badge--green" data-badge="demo.ui.s16.log.addedBadge" >이번 추가</span><span class="log__hours" data-c="demo.supportLog.8.hours" data-suffix="시간">2시간</span></li>
+              </ol>
+            </div>
+            <div class="sum">
+              <p class="sum__before" data-c="demo.ui.s16.sum.before">8건 36시간</p>
+              <p class="sum__add" data-c="demo.ui.s16.sum.add">+ 이번 문자 2시간</p>
+              <p class="sum__after" data-c="demo.ui.s16.sum.after">= 9건 38시간</p>
+              <p class="sum__note" data-c="demo.ui.s16.sum.note">R-3 연속 실패 알림의 예상 17시간은<br>별도 견적이라 합산하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 17 · #checks · 트러블 슈팅 (Figma 114:600). 공개 문구만, 검토 수치는 저장소에 두지 않는다 ===== -->
+    <section class="sec s17sec" id="checks" data-section="17" data-theme="gray" aria-labelledby="s17-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">17</span><span data-c="sec.17.label">트러블 슈팅</span></p>
+        <h2 class="sec__title" id="s17-t" data-c="sec.17.title">AI가 놓친 조건과 PM이 다시 볼 견적을 점검했습니다.</h2>
+        </div>
+        <div class="checks">
+          <div class="check">
+            <div class="ex ex--list"><p class="ex__check"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span data-c="det.17.examples.checks.0">집계 기간</span></p><p class="ex__check"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span data-c="det.17.examples.checks.1">자동 재시도 포함 여부</span></p><p class="ex__check"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-ck"></use></svg><span data-c="det.17.examples.checks.2">VIP 명단 제공 여부</span></p></div>
+            <p class="check__title" data-c="det.17.blocks.0.title">확인 질문</p>
+            <p class="check__text" data-c="det.17.blocks.0.public">AI가 던진 질문 수와 꼭 물어야 했던 조건의 누락을 함께 점검했습니다.</p>
+          </div>
+          <div class="check">
+            <div class="ex"><p class="inline"><span class="badge badge--green" data-badge="det.17.examples.states.0">답변 저장됨</span><span class="badge badge--orange" data-badge="det.17.examples.states.1">분석 반영 전</span></p></div>
+            <p class="check__title" data-c="det.17.blocks.1.title">답변 저장됨 / 분석 반영 전</p>
+            <p class="check__text" data-c="det.17.blocks.1.public">답변을 저장해도 이전 분석이 남을 수 있어, 저장과 분석 반영을 따로 표시합니다.</p>
+          </div>
+          <div class="check">
+            <div class="ex ex--list"><p class="ex__row"><span data-c="det.17.examples.rows.0.text">같은 금액 · 근거 같음</span><span class="badge badge--neutral" data-badge="det.17.examples.rows.0.badge">승인 유지</span></p><p class="ex__row"><span data-c="det.17.examples.rows.1.text">같은 금액 · 근거 바뀜</span><span class="badge badge--orange" data-badge="det.17.examples.rows.1.badge">재검토</span></p></div>
+            <p class="check__title" data-c="det.17.blocks.2.title">같은 금액, 다른 계산 근거</p>
+            <p class="check__text" data-c="det.17.blocks.2.public">견적 합계와 함께 계산 근거가 달라졌는지도 검토하도록 설계했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 18 · #test-plan · 사용성 테스트 계획 (Figma 114:651). 세 과제는 04의 세 시점과 같은 순서 ===== -->
+    <section class="sec" id="test-plan" data-section="18" data-theme="white" aria-labelledby="s18-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">18</span><span data-c="sec.18.label">사용성 테스트 계획</span></p>
+        <h2 class="sec__title" id="s18-t" data-c="sec.18.title">PM이 빠뜨리지 않고, 더 빨리 찾을 수 있을까요?</h2>
+        <p class="sec__body" data-c="sec.18.body">같은 난이도의 요청을 기존 도구와 Ziper로 처리해 봅니다.</p>
+        </div>
+        <div class="s18">
+          <ol class="tasks">
+          <li class="task"><span class="task__no">01</span><p class="task__text" data-c="det.18.tasks.0.text">답장에 필요한 조건을 모두 물었나</p><p class="task__measures"><span class="badge badge--neutral" data-c="det.18.tasks.0.measures.0">필수 조건 누락 수</span><span class="badge badge--neutral" data-c="det.18.tasks.0.measures.1">작성 시간</span></p></li>
+          <li class="task"><span class="task__no">02</span><p class="task__text" data-c="det.18.tasks.1.text">발주사 답변 뒤 이전 견적을 다시 봤나</p><p class="task__measures"><span class="badge badge--neutral" data-c="det.18.tasks.1.measures.0">빠진 조건 반영 여부</span><span class="badge badge--neutral" data-c="det.18.tasks.1.measures.1">수정 시간</span></p></li>
+          <li class="task"><span class="task__no">03</span><p class="task__text" data-c="det.18.tasks.2.text">며칠 뒤 지원 이유와 실제 시간을 찾았나</p><p class="task__measures"><span class="badge badge--neutral" data-c="det.18.tasks.2.measures.0">정답 여부</span><span class="badge badge--neutral" data-c="det.18.tasks.2.measures.1">최초 기록 시간과 재조회 시간</span></p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 19 · #renewal · 서비스 확장 가능성: 38시간 누적 막대(정산 3구간 순차 강조) → PM 질문 → 발주사 답변 → 갱신 제안 초안 (Figma 139:671) ===== -->
+    <section class="sec s19sec" id="renewal" data-section="19" data-theme="dark" aria-labelledby="s19-t">
+      <div class="wrap">
+        <div class="sec__head">
+        <p class="cap"><span class="cap__no">19</span><span data-c="sec.19.label">서비스 확장 가능성</span></p>
+        <h2 class="sec__title" id="s19-t" data-c="sec.19.title">38시간 중 18시간은 같은 일이었습니다.</h2>
+        </div>
+        <div class="s19">
+          <div class="sgraph" id="renewal-log" data-step data-line="0.62">
+            <div class="sgraph__head">
+              <p class="sgraph__title" data-c="demo.ui.s19.graph.head">지난 계약 · 무상 지원 9건 · 38시간</p>
+              <p class="sgraph__legend"><span class="sgraph__key sgraph__key--hl" data-c="demo.ui.s19.log.totals.0">정산 자료 추출 3건 · 18시간</span><span class="sgraph__key" data-c="demo.ui.s19.log.totals.1">그 외 6건 · 20시간</span></p>
+            </div>
+            <p class="vh" data-c="demo.ui.s19.graph.alt">무상 지원 9건 38시간을 작업 순서대로 쌓은 막대. 정산 자료 추출 1·2·3차가 각 6시간으로 18시간, 그 외 6건이 20시간입니다.</p>
+            <ol class="sgraph__bar"><li class="seg" style="--h:1.5"><span class="vh"><span data-c="demo.supportLog.0.work">연동 설정 안내</span> <span data-c="demo.supportLog.0.hours" data-suffix="시간">1.5시간</span></span></li><li class="seg" style="--h:2.5"><span class="vh"><span data-c="demo.supportLog.1.work">긴급 오류 원인 분석</span> <span data-c="demo.supportLog.1.hours" data-suffix="시간">2.5시간</span></span></li><li class="seg seg--hl" style="--h:6;--k:0"><span class="vh"><span data-c="demo.supportLog.2.work">정산 자료 추출 1차</span> <span data-c="demo.supportLog.2.hours" data-suffix="시간">6시간</span></span><span class="seg__h" aria-hidden="true" data-c="demo.supportLog.2.hours" data-suffix="시간">6시간</span></li><li class="seg" style="--h:2"><span class="vh"><span data-c="demo.supportLog.3.work">환불 메일 문구 교체</span> <span data-c="demo.supportLog.3.hours" data-suffix="시간">2시간</span></span></li><li class="seg" style="--h:3"><span class="vh"><span data-c="demo.supportLog.4.work">결제 재시도 기준 검토</span> <span data-c="demo.supportLog.4.hours" data-suffix="시간">3시간</span></span></li><li class="seg seg--hl" style="--h:6;--k:1"><span class="vh"><span data-c="demo.supportLog.5.work">정산 자료 추출 2차</span> <span data-c="demo.supportLog.5.hours" data-suffix="시간">6시간</span></span><span class="seg__h" aria-hidden="true" data-c="demo.supportLog.5.hours" data-suffix="시간">6시간</span></li><li class="seg" style="--h:9"><span class="vh"><span data-c="demo.supportLog.6.work">쿠폰 오류 재현 지원</span> <span data-c="demo.supportLog.6.hours" data-suffix="시간">9시간</span></span></li><li class="seg seg--hl" style="--h:6;--k:2"><span class="vh"><span data-c="demo.supportLog.7.work">정산 자료 추출 3차</span> <span data-c="demo.supportLog.7.hours" data-suffix="시간">6시간</span></span><span class="seg__h" aria-hidden="true" data-c="demo.supportLog.7.hours" data-suffix="시간">6시간</span></li><li class="seg" style="--h:2"><span class="vh"><span data-c="demo.supportLog.8.work">CR-042 R-2 VIP 문자</span> <span data-c="demo.supportLog.8.hours" data-suffix="시간">2시간</span></span></li></ol>
+            <p class="sgraph__names" aria-hidden="true"><span class="sgraph__name" style="--h:1.5"></span><span class="sgraph__name" style="--h:2.5"></span><span class="sgraph__name" style="--h:6;--k:0"><span data-c="demo.supportLog.2.work">정산 자료 추출 1차</span></span><span class="sgraph__name" style="--h:2"></span><span class="sgraph__name" style="--h:3"></span><span class="sgraph__name" style="--h:6;--k:1"><span data-c="demo.supportLog.5.work">정산 자료 추출 2차</span></span><span class="sgraph__name" style="--h:9"></span><span class="sgraph__name" style="--h:6;--k:2"><span data-c="demo.supportLog.7.work">정산 자료 추출 3차</span></span><span class="sgraph__name" style="--h:2"></span></p>
+          </div>
+          <span class="s19__line-v" aria-hidden="true"></span>
+          <div class="dialog" data-step data-line="0.62">
+            <div class="say say--R dialog__pm"><p class="say__who" data-c="sec.19.body" data-part="who">PM</p><p class="say__bubble" data-c="sec.19.body" data-part="said">지난번 요청하신 정산 자료가 매월 필요하신가요?</p></div>
+            <div class="say say--L dialog__client"><p class="say__who" data-c="sec.19.extras.0" data-part="who">발주사</p><p class="say__bubble" data-c="sec.19.extras.0" data-part="said">네. 매월 결산할 때 같은 양식으로 필요합니다.</p></div>
+          </div>
+          <div class="s19__next"><p class="s19__nexttext" data-c="demo.ui.s19.dialog.next">발주사의 필요를 확인한 뒤 PM이 조건을 제안합니다</p><span class="s19__line-v s19__line-v--short" aria-hidden="true"></span></div>
+          <div class="pcard pcard--dark doc" data-step data-line="0.6">
+            <div class="row-head"><p class="p-title" data-c="sec.19.extras.1">갱신 제안 초안</p><span class="badge badge--neutral" data-badge="demo.ui.s19.doc.badge">초안 · 발주사 전달 전</span></div>
+            <p class="p-meta" data-c="demo.ui.s19.doc.meta">결제 운영 프로젝트 · 다음 계약</p>
+            <div class="doc__record"><p class="p-label" data-c="demo.ui.s19.doc.recordLabel">지난 계약 기간 · 무상 지원 9건</p><p class="doc__big" data-c="demo.ui.s19.doc.record">무상 지원 38시간. 추가 청구 0원.</p></div>
+            <div class="doc__sect"><p class="p-label" data-c="demo.ui.s19.doc.condLabel">제안 조건</p>
+              <div class="added added--doc"><span class="chip chip--blue" data-c="demo.ui.s19.doc.condTag">PM 작성</span><p class="doc__cond" data-c="sec.19.extras.2" data-split="sentence">정산 자료는 매월 한 번 제공합니다.<br>추가 추출은 범위와 비용을 먼저 협의합니다.</p></div>
+            </div>
+            <div class="doc__sect doc__sect--ev"><p class="p-label" data-c="demo.ui.s19.doc.evidenceLabel">근거</p><p class="inline"><span class="chip">3</span><span class="chip">6</span><span class="chip">8</span><span class="p-text" data-c="demo.ui.s19.doc.evidence">정산 자료 추출 1·2·3차 · 건당 6시간 · 18시간</span><a class="link" href="#renewal-log" data-c="demo.ui.s19.doc.evidenceLink">작업 기록</a></p></div>
+            <p class="by"><span class="chip" data-c="demo.ui.common.pm">PM</span><span data-c="demo.ui.s19.doc.by">PM이 반복 지원 기록을 바탕으로 작성 · 발주사와 협의 전</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 20 · #closing · 02 질문 회수 → PM 제안(매월 한 번 · 범위와 비용을 먼저 협의) → A3 · 워드마크 C 세로형 조합 · 브랜드 문장 (Figma 112:545 · 158:797). 배경 #171717. 자동 복귀 없음 ===== -->
+    <section class="sec closing" id="closing" data-section="20" data-theme="hero" aria-labelledby="s20-t">
+      <div class="closing__frame">
+        <div class="wrap closing__inner">
+          <div class="closing__state">
+            <div class="say say--L closing__q"><p class="say__who" data-c="det.20.questionLabel">발주사 · 갱신 회의</p><p class="say__bubble" data-c="sec.02.body" data-unquote>지난번처럼 이번에도 해주실 수 있죠?</p></div>
+            <div class="closing__p"><p class="say__who" data-c="det.20.proposalLabel">PM · 갱신 제안 초안</p><p class="closing__line" data-c="sec.19.extras.2" data-em="det.20.emphasis" data-split="sentence">정산 자료는 <em class="em">매월 한 번</em> 제공합니다.<br>추가 추출은 <em class="em">범위와 비용을 먼저 협의</em>합니다.</p></div>
+          </div>
+          <div class="closing__final">
+            <h2 class="vh" id="s20-t" data-c="sec.20.title">Ziper, 짚어</h2>
+            <p class="closing__lockup" role="img" aria-label="Ziper"><img class="closing__symbol" data-asset-src="heroSymbol" src="assets/img/symbol/symbol-a3-blue.svg" alt=""><img class="closing__word" data-asset-src="wordmark" src="assets/img/wordmark/wordmark-c-light.svg" alt=""></p>
+            <p class="closing__body" data-c="sec.20.body">AI가 짚어주고, 사람이 결정합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="hero">
+    <div class="wrap">
+      <p data-c="site.brand">Ziper</p>
+      <a href="#hero" data-c="site.footer.top">처음으로</a>
+    </div>
+  </footer>
+
+  <script src="assets/content/sections.js"></script>
+  <script src="assets/content/details.js"></script>
+  <script src="assets/content/site.js"></script>
+  <script src="assets/content/demo.js"></script>
+  <script src="assets/content/brand.js"></script>
+  <script src="assets/js/copy.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/sections/01-hero-frames.js"></script>
+  <script src="assets/js/sections/01-hero.js"></script>
+  <script src="assets/js/sections/09-brand.js"></script>
+  <script src="assets/js/sections/10-system.js"></script>
+  <script src="assets/js/sections/11-overview.js"></script>
+  <script src="assets/js/sections/11-demo.js"></script>
+  <script src="assets/js/sections/12-14-flow.js"></script>
+  <script src="assets/js/sections/20-closing.js"></script>
+</body>
+</html>
